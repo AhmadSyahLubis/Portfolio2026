@@ -56,7 +56,7 @@ export const copy = {
       galleryOpenStart: 'Buka tangkapan layar',
       galleryOpenEnd: 'ukuran penuh di tab baru',
       zoomLabel: 'PLATFORM RAPAT DARING / DISKOMINFO',
-      zoomTitle: 'Zoom Monitor Diskominfo',
+      zoomTitle: 'Sistem Informasi Pengelolaan Virtual Meeting',
       zoomIntro: 'Sistem pengelolaan rapat daring untuk OPD Sumatera Utara. Saya mengerjakan API Go, antarmuka web React, dan aplikasi Flutter yang menghubungkan pengajuan OPD dengan validasi admin, akun Zoom bersama, jadwal, dan rekaman.',
       zoomBackendLabel: 'BACKEND / GO API',
       zoomBackendDetails: [
@@ -184,7 +184,7 @@ export const copy = {
       galleryOpenStart: 'Open screenshot of',
       galleryOpenEnd: 'full size in a new tab',
       zoomLabel: 'MEETING PLATFORM / DISKOMINFO',
-      zoomTitle: 'Zoom Monitor Diskominfo',
+      zoomTitle: 'Sistem Informasi Pengelolaan Virtual Meeting',
       zoomIntro: 'A meeting operations system for North Sumatra government offices. I worked on the Go API, React web interface, and Flutter app that connect office requests with admin review, shared Zoom accounts, schedules, and recordings.',
       zoomBackendLabel: 'BACKEND / GO API',
       zoomBackendDetails: [
