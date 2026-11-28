@@ -91,8 +91,8 @@ h1 em,h2 em{font-style:normal;color:var(--teal)}
 .project-org h3 small{display:block;color:#b5cbd1;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:0;margin-top:4px}
 .project-org p{font-size:12px;line-height:1.7;color:#b5cbd1;margin:0;padding-left:24px;border-left:1px solid #52707b}
 .project-brief{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;padding:42px 46px;background:#fff;border:1px solid #dbe5e7}
-.attendance-brief,.government-projects{margin-top:18px}
-.attendance-brief .tags{margin:24px 0 0}
+.zoom-brief,.attendance-brief{margin-top:18px}
+.zoom-brief .tags,.attendance-brief .tags{margin:24px 0 0}
 .project-brief-label{color:#168c7a}
 .project-brief h4{font-size:clamp(1.75rem,2.8vw,2.6rem);line-height:1.2;letter-spacing:-.05em;margin:20px 0 14px}
 .project-brief-main p{max-width:490px;color:#607381;font-size:15px;line-height:1.75;margin:0}
@@ -114,6 +114,13 @@ h1 em,h2 em{font-style:normal;color:var(--teal)}
 .tourism-shot-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:top;transition:transform .25s}
 .tourism-shot:hover img{transform:scale(1.025)}
 .tourism-shot-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;color:#304756;font-size:11px;font-weight:800}
+.zoom-workstreams{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid #dce7e8;padding-top:30px}
+.zoom-workstreams>div+div{border-left:1px solid #dce7e8;padding-left:34px}
+.zoom-workstreams p{color:#526977;font-size:13px;line-height:1.75;margin:14px 0 0}
+.zoom-mobile-gallery .tourism-gallery-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.zoom-mobile-gallery .tourism-shot-frame{aspect-ratio:390/844}
+.zoom-mobile-gallery .tourism-shot-frame img{object-position:top}
+.zoom-mobile-gallery .tourism-shot-caption{font-size:10px}
 .project-card{display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border:1px solid #dbe5e7;min-height:500px;box-shadow:0 15px 35px #1b3d4d08}
 .project-copy{padding:42px 42px 38px;display:flex;flex-direction:column;align-items:start}
 .project-overline{width:100%;display:flex;justify-content:space-between;gap:12px;color:#168c7a;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
@@ -177,8 +184,10 @@ h1 em,h2 em{font-style:normal;color:var(--teal)}
 @media(max-width:760px){.container{width:min(100% - 36px,1200px)}.hero-layout{grid-template-columns:1fr;gap:12px;padding-top:32px;padding-bottom:60px}.hero-content{padding:30px 0}.hero-byline{margin-bottom:30px}.hero h1{font-size:clamp(2.75rem,10vw,4.4rem)}.hero-description{font-size:15px}.hero-proof{margin-top:35px}.hero-portrait-wrap{height:450px;max-width:480px;justify-self:center}.hero-bottom{padding-bottom:18px}.section{padding:75px 0}.about-layout,.experience-layout{grid-template-columns:1fr;gap:20px}.about-body{padding-top:5px;font-size:15px}.section-heading{align-items:start;flex-direction:column;gap:18px;margin-bottom:32px}.section-heading p{max-width:580px}.project-card{grid-template-columns:1fr}.project-copy h4{margin-top:32px}.project-visual{min-height:350px}.skills-grid{grid-template-columns:1fr 1fr}.cert-grid{grid-template-columns:1fr}.contact-layout{grid-template-columns:1fr;gap:22px}.contact-links{padding-top:10px}}
 @media(max-width:760px){.project-brief{grid-template-columns:1fr;gap:28px;padding:34px}.project-brief-detail{border-left:0;border-top:1px solid #dce7e8;padding:22px 0 0}}
 @media(max-width:760px){.tourism-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.zoom-workstreams{grid-template-columns:1fr;gap:22px}.zoom-workstreams>div+div{border-left:0;border-top:1px solid #dce7e8;padding:22px 0 0}.zoom-mobile-gallery .tourism-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:500px){.hero-proof{gap:11px;flex-wrap:wrap}.hero-proof span{font-size:10px}.hero-portrait-wrap{height:375px;width:calc(100% - 16px)}.hero-bottom{font-size:8px}.section h2,.contact-section h2{font-size:clamp(2rem,8vw,2.7rem)}.project-org{grid-template-columns:82px minmax(0,1fr);gap:16px;padding:20px}.project-org-logo{width:82px;height:72px}.project-org-logo--palmco img{width:55px}.project-org p{grid-column:1/-1}.project-copy{padding:27px 22px}.project-overline{font-size:9px}.project-detail{grid-template-columns:1fr;gap:4px}.project-detail p{margin-bottom:14px}.project-visual{padding:22px 16px;min-height:280px}.gallery-controls{font-size:10px}.project-brief{grid-template-columns:1fr;gap:28px;padding:28px 23px}.project-brief-detail{border-left:0;border-top:1px solid #dce7e8;padding:22px 0 0}.timeline-item{grid-template-columns:1fr;gap:7px}.skills-grid{grid-template-columns:1fr}.cert-card{grid-template-columns:1fr}.cert-image{min-height:210px}.cert-content{padding:23px}.footer-layout{flex-direction:column;gap:7px}}
 @media(max-width:500px){.tourism-gallery-heading{align-items:start;flex-direction:column;gap:6px}.tourism-gallery-grid{grid-template-columns:1fr}.tourism-shot--featured{grid-column:auto}.tourism-shot-frame{aspect-ratio:16/10}}
+@media(max-width:500px){.zoom-mobile-gallery .tourism-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:501px) and (max-width:1050px){
   .skills-grid{grid-template-columns:repeat(2,1fr)}
 }

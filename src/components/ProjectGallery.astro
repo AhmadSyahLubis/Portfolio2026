@@ -1,0 +1,26 @@
+---
+import { displayImage } from '../data/portfolio.js';
+
+type Shot = { src: string; caption: string };
+type Props = {
+  label: string;
+  title: string;
+  hint: string;
+  shots: Shot[];
+  ariaStart: string;
+  ariaEnd: string;
+  variant?: 'standard' | 'mobile';
+};
+
+const { label, title, hint, shots, ariaStart, ariaEnd, variant = 'standard' } = Astro.props;
+---
+
+<div class:list={['tourism-gallery', variant === 'mobile' && 'zoom-mobile-gallery']}>
+  <div class="tourism-gallery-heading"><div><span class="project-brief-label">{label}</span><h5>{title}</h5></div><p>{hint}</p></div>
+  <div class="tourism-gallery-grid">
+    {shots.map((shot, index) => <a class:list={['tourism-shot', variant === 'standard' && index === 0 && 'tourism-shot--featured']} href={shot.src} target="_blank" rel="noopener noreferrer" aria-label={`${ariaStart} ${shot.caption} ${ariaEnd}`}>
+      <div class="tourism-shot-frame"><img src={displayImage(shot.src)} alt="" loading="lazy" decoding="async" /></div>
+      <span class="tourism-shot-caption"><span>{String(index + 1).padStart(2, '0')} / {shot.caption}</span></span>
+    </a>)}
+  </div>
+</div>

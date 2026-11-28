@@ -51,20 +51,31 @@ export const projects = [
   },
 ];
 
-export const governmentProjects = [
-  {
-    number: '03',
-    title: 'Zoom Monitor Diskominfo',
-    category: 'Sistem rapat daring instansi',
-    summary: 'Sistem pengelolaan rapat daring untuk OPD Sumatera Utara, dengan antarmuka web React, aplikasi Flutter, dan API Go yang terhubung ke akun Zoom.',
-    impact: 'Pengajuan OPD, validasi admin, monitoring akun, dan undangan rapat berada dalam satu alur kerja.',
-    contribution: 'Mengembangkan alur pengajuan dan monitoring di web dan mobile, serta API untuk autentikasi, persetujuan rapat, jadwal, dan rekaman.',
-    stack: ['React', 'TypeScript', 'Flutter', 'Dart', 'Go', 'PostgreSQL', 'Redis', 'Zoom API'],
-    screenshots: [
-      { src: '/assets/project/zoom-monitor-diskominfo/invitation-preview.png', caption: 'Pratinjau undangan rapat dengan data simulasi' },
-      { src: '/assets/project/zoom-monitor-diskominfo/monitoring-preview.png', caption: 'Pratinjau monitoring jadwal dengan data simulasi' },
-    ],
-  },
+export const zoomWebScreenshots = [
+  { src: '/assets/project/zoom-monitor-diskominfo/web/01-login.png', caption: 'Halaman masuk' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/02-dashboard.png', caption: 'Dashboard monitoring akun' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/03-requests.png', caption: 'Validasi pengajuan OPD' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/04-request-form.png', caption: 'Formulir pengajuan rapat' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/05-history.png', caption: 'Riwayat rapat' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/06-accounts.png', caption: 'Akun Zoom instansi' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/07-schedules.png', caption: 'Jadwal rapat' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/08-recordings.png', caption: 'Arsip rekaman' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/09-opd-accounts.png', caption: 'Pengelolaan akun OPD' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/10-health.png', caption: 'Status layanan' },
+  { src: '/assets/project/zoom-monitor-diskominfo/web/12-priority-approval.png', caption: 'Validasi rapat prioritas' },
+];
+
+export const zoomMobileScreenshots = [
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/01-login.png', caption: 'Halaman masuk Flutter' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/02-dashboard.png', caption: 'Beranda dan status akun' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/03-requests.png', caption: 'Pengajuan rapat' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/08-request-form.png', caption: 'Formulir rapat' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/09-request-participants.png', caption: 'Peserta rapat' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/04-schedules.png', caption: 'Jadwal live' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/07-upcoming.png', caption: 'Jadwal mendatang' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/05-recordings.png', caption: 'Rekaman' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/06-accounts.png', caption: 'Akun Zoom' },
+  { src: '/assets/project/zoom-monitor-diskominfo/mobile/10-history.png', caption: 'Riwayat rapat' },
 ];
 
 export const tourismScreenshots = [

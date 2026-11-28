@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import ProjectCard from './ProjectCard.astro';
-import { profile, projects, governmentProjects, tourismScreenshots, experience, skillGroups, certifications, displayImage, displayLogo } from '../data/portfolio.js';
+import ProjectGallery from './ProjectGallery.astro';
+import { profile, projects, zoomWebScreenshots, zoomMobileScreenshots, tourismScreenshots, experience, skillGroups, certifications, displayImage, displayLogo } from '../data/portfolio.js';
 import { copy } from '../data/i18n.js';
 
 const { lang } = Astro.props as { lang: 'id' | 'en' };
@@ -13,16 +14,15 @@ const localizedProjects = lang === 'en' ? projects.map((project, index) => ({
   ...copy.en.projectContent[index],
   screenshots: project.screenshots.map((shot, shotIndex) => ({ ...shot, caption: copy.en.projectContent[index].screenshots[shotIndex] })),
 })) : projects.map((project, index) => ({ ...project, category: copy.id.projects.projectCategories[index] }));
-const localizedGovernmentProjects = lang === 'en'
-  ? governmentProjects.map((project, index) => ({
-    ...project,
-    ...copy.en.governmentProjectContent[index],
-    screenshots: project.screenshots.map((shot, shotIndex) => ({ ...shot, caption: copy.en.governmentProjectContent[index].screenshots[shotIndex] })),
-  }))
-  : governmentProjects;
 const localizedTourismScreenshots = lang === 'en'
   ? tourismScreenshots.map((shot, index) => ({ ...shot, caption: copy.en.tourismCaptions[index] }))
   : tourismScreenshots;
+const localizedZoomWebScreenshots = lang === 'en'
+  ? zoomWebScreenshots.map((shot, index) => ({ ...shot, caption: copy.en.zoomWebCaptions[index] }))
+  : zoomWebScreenshots;
+const localizedZoomMobileScreenshots = lang === 'en'
+  ? zoomMobileScreenshots.map((shot, index) => ({ ...shot, caption: copy.en.zoomMobileCaptions[index] }))
+  : zoomMobileScreenshots;
 const localizedExperience = lang === 'en'
   ? experience.map((job, index) => ({ ...job, ...copy.en.experienceContent[index] }))
   : experience;
@@ -133,21 +133,22 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
             <article class="project-brief">
               <div class="project-brief-main"><span class="project-brief-label">{t.projects.tourismLabel}</span><h4>{t.projects.tourismTitle}</h4><p>{t.projects.tourismIntro}</p><a class="text-link project-brief-link" href="https://sumutcerdas.web.id/" target="_blank" rel="noopener noreferrer" aria-label={t.projects.tourismSiteAria}>{t.projects.tourismSite}</a></div>
               <div class="project-brief-detail"><span>{t.projects.tourismScope}</span>{t.projects.tourismDetails.map((detail) => <p>{detail}</p>)}</div>
-              <div class="tourism-gallery">
-                <div class="tourism-gallery-heading"><div><span class="project-brief-label">{t.projects.galleryLabel}</span><h5>{t.projects.galleryTitle}</h5></div><p>{t.projects.galleryHint}</p></div>
-                <div class="tourism-gallery-grid">
-                  {localizedTourismScreenshots.map((shot, index) => <a class:list={['tourism-shot', index === 0 && 'tourism-shot--featured']} href={shot.src} target="_blank" rel="noopener noreferrer" aria-label={`${t.projects.galleryOpenStart} ${shot.caption} ${t.projects.galleryOpenEnd}`}>
-                    <div class="tourism-shot-frame"><img src={displayImage(shot.src)} alt="" loading="lazy" decoding="async" /></div>
-                    <span class="tourism-shot-caption"><span>{String(index + 1).padStart(2, '0')} / {shot.caption}</span></span>
-                  </a>)}
-                </div>
+              <ProjectGallery label={t.projects.galleryLabel} title={t.projects.galleryTitle} hint={t.projects.galleryHint} shots={localizedTourismScreenshots} ariaStart={t.projects.galleryOpenStart} ariaEnd={t.projects.galleryOpenEnd} />
+            </article>
+            <article class="project-brief zoom-brief">
+              <div class="project-brief-main"><span class="project-brief-label">{t.projects.zoomLabel}</span><h4>{t.projects.zoomTitle}</h4><p>{t.projects.zoomIntro}</p><ul class="tags" aria-label={t.projectCard.technologies}>{['Go', 'PostgreSQL', 'Redis', 'Zoom API', 'React', 'TypeScript', 'Flutter', 'Riverpod'].map((tag) => <li>{tag}</li>)}</ul></div>
+              <div class="project-brief-detail"><span>{t.projects.zoomBackendLabel}</span>{t.projects.zoomBackendDetails.map((detail) => <p>{detail}</p>)}</div>
+              <div class="zoom-workstreams">
+                <div><span class="project-brief-label">{t.projects.zoomWebLabel}</span><p>{t.projects.zoomWebDescription}</p></div>
+                <div><span class="project-brief-label">{t.projects.zoomMobileLabel}</span><p>{t.projects.zoomMobileDescription}</p></div>
               </div>
+              <ProjectGallery label={t.projects.zoomWebLabel} title={t.projects.zoomWebGalleryTitle} hint={t.projects.zoomGalleryHint} shots={localizedZoomWebScreenshots} ariaStart={t.projects.galleryOpenStart} ariaEnd={t.projects.galleryOpenEnd} />
+              <ProjectGallery label={t.projects.zoomMobileLabel} title={t.projects.zoomMobileGalleryTitle} hint={t.projects.zoomGalleryHint} shots={localizedZoomMobileScreenshots} ariaStart={t.projects.galleryOpenStart} ariaEnd={t.projects.galleryOpenEnd} variant="mobile" />
             </article>
             <article class="project-brief attendance-brief">
               <div class="project-brief-main"><span class="project-brief-label">{t.projects.attendanceLabel}</span><h4>{t.projects.attendanceTitle}</h4><p>{t.projects.attendanceIntro}</p><ul class="tags" aria-label={t.projectCard.technologies}>{['Express 5', 'TypeScript', 'PostgreSQL', 'PostGIS', 'Redis', 'ONNX'].map((tag) => <li>{tag}</li>)}</ul></div>
               <div class="project-brief-detail"><span>{t.projects.attendanceScope}</span>{t.projects.attendanceDetails.map((detail) => <p>{detail}</p>)}</div>
             </article>
-            <div class="projects-list government-projects">{localizedGovernmentProjects.map((project) => <ProjectCard project={project} labels={t.projectCard} />)}</div>
           </section>
         </div>
       </section>
