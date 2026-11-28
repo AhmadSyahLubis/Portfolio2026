@@ -25,7 +25,7 @@ export const copy = {
       accent: 'kebutuhan nyata.',
       paragraphs: [
         'Saya mengembangkan aplikasi untuk layanan publik dan operasional perusahaan, dari perancangan API serta pengelolaan data hingga antarmuka web. Saya juga menggunakan Flutter untuk pengembangan mobile, dengan latar belakang Sistem Informasi yang membantu saya memahami kebutuhan pengguna dan alur kerja di balik sebuah produk.',
-        'Di Dinas Komunikasi dan Informatika Provinsi Sumatera Utara, saya menangani backend Service Pariwisata untuk SUMUT Cerdas, termasuk API katalog, fitur perjalanan personal, dan pencarian lokasi terdekat. Pengalaman bersama WOKA dan PTPN IV Regional I mencakup analisis kebutuhan, pengembangan aplikasi web, pengujian, serta pemeliharaan sistem.',
+        'Di Dinas Komunikasi dan Informatika Provinsi Sumatera Utara, pekerjaan saya mencakup Service Pariwisata SUMUT Cerdas, sistem rapat daring lintas web, mobile, dan API, serta backend absensi KPID/KI. Pengalaman bersama WOKA dan PTPN IV Regional I mencakup analisis kebutuhan, pengembangan aplikasi web, pengujian, serta pemeliharaan sistem.',
       ],
       degree: 'Sarjana Sistem Informasi',
       education: 'Universitas Potensi Utama · 2021–2025 · IPK 3,90/4,00',
@@ -38,7 +38,7 @@ export const copy = {
       palmcoOverline: 'PERUSAHAAN / PALMCO',
       palmcoSummary: 'Dua aplikasi internal untuk mendukung alur kerja dan akses informasi perusahaan.',
       governmentOverline: 'PEMERINTAH PROVINSI SUMATERA UTARA',
-      governmentSummary: 'Service Pariwisata untuk aplikasi web dan mobile SUMUT Cerdas.',
+      governmentSummary: 'Service Pariwisata, sistem rapat daring, dan pengembangan API absensi untuk layanan publik.',
       tourismLabel: 'MICROSERVICE / API PARIWISATA',
       tourismTitle: 'Service Pariwisata untuk SUMUT Cerdas',
       tourismIntro: 'Saya merancang dan mengembangkan Service Pariwisata berbasis Laravel sebagai salah satu microservice dalam Superapp SUMUT Cerdas. Layanan ini menyediakan data dan fitur perjalanan untuk aplikasi web dan mobile.',
@@ -56,6 +56,15 @@ export const copy = {
       galleryOpenStart: 'Buka tangkapan layar',
       galleryOpenEnd: 'ukuran penuh di tab baru',
       projectCategories: ['Platform operasional rapat', 'Portal bisnis internal'],
+      attendanceLabel: 'BACKEND / API ABSENSI',
+      attendanceTitle: 'API Absensi KPID/KI Sumatera Utara',
+      attendanceIntro: 'Backend Express dan TypeScript untuk absensi pegawai melalui aplikasi Android. Implementasi masih dalam persiapan sebelum digunakan secara operasional.',
+      attendanceScope: 'LINGKUP IMPLEMENTASI',
+      attendanceDetails: [
+        'Autentikasi JWT dengan rotasi refresh token, kewenangan admin, dan persetujuan perangkat berbasis tanda tangan Ed25519.',
+        'PostGIS memvalidasi lokasi pegawai terhadap radius kantor 50 meter. Worker ONNX menangani verifikasi wajah satu banding satu dan passive presentation attack detection saat enrollment dan absensi.',
+        'API juga mencakup jadwal, check-in dan check-out, review admin, audit, serta dokumentasi OpenAPI. Integrasi perangkat nyata dan uji akurasi masih diperlukan sebelum operasional.',
+      ],
     },
     projectCard: {
       selected: 'PROYEK PILIHAN',
@@ -128,7 +137,7 @@ export const copy = {
       accent: 'real needs.',
       paragraphs: [
         'I build applications for public services and business operations, from API design and data management to web interfaces. I also develop mobile applications with Flutter. My Information Systems background helps me understand the people and workflows behind each product.',
-        'At the North Sumatra Provincial Communication and Informatics Office, I work on the backend of the SUMUT Cerdas Tourism Service, including catalog APIs, personal trip features, and nearby discovery. My work with WOKA and PTPN IV Regional I spans requirements analysis, web development, testing, and system maintenance.',
+        'At the North Sumatra Provincial Communication and Informatics Office, my work spans the SUMUT Cerdas Tourism Service, a meeting system across web, mobile, and API, and the KPID/KI attendance backend. My work with WOKA and PTPN IV Regional I covers requirements analysis, web development, testing, and system maintenance.',
       ],
       degree: 'Bachelor of Information Systems',
       education: 'Universitas Potensi Utama · 2021–2025 · GPA 3.90/4.00',
@@ -141,7 +150,7 @@ export const copy = {
       palmcoOverline: 'COMPANY / PALMCO',
       palmcoSummary: 'Two internal applications supporting business workflows and access to company information.',
       governmentOverline: 'NORTH SUMATRA PROVINCIAL GOVERNMENT',
-      governmentSummary: 'The Tourism Service powering SUMUT Cerdas web and mobile applications.',
+      governmentSummary: 'Tourism services, meeting operations, and attendance API development for public services.',
       tourismLabel: 'TOURISM MICROSERVICE / API',
       tourismTitle: 'Tourism Service for SUMUT Cerdas',
       tourismIntro: 'I designed and developed the Tourism Service with Laravel as one of the microservices in the SUMUT Cerdas Superapp. It provides tourism data and trip planning features to web and mobile applications.',
@@ -158,6 +167,15 @@ export const copy = {
       galleryHint: 'Select an image to view the full screenshot.',
       galleryOpenStart: 'Open screenshot of',
       galleryOpenEnd: 'full size in a new tab',
+      attendanceLabel: 'BACKEND / ATTENDANCE API',
+      attendanceTitle: 'KPID/KI North Sumatra Attendance API',
+      attendanceIntro: 'An Express and TypeScript backend for employee attendance through an Android app. The implementation is still being prepared for operational use.',
+      attendanceScope: 'IMPLEMENTED SCOPE',
+      attendanceDetails: [
+        'JWT authentication with refresh token rotation, admin permissions, and Ed25519 signed device approval.',
+        'PostGIS checks employee locations against a 50 meter office radius. An ONNX worker handles one to one face verification and passive presentation attack detection for enrollment and attendance.',
+        'The API also covers schedules, check-in and check-out, admin review, auditing, and OpenAPI documentation. Real device integration and accuracy testing remain before operational use.',
+      ],
     },
     projectCard: {
       selected: 'SELECTED WORK',
@@ -219,13 +237,22 @@ export const copy = {
         screenshots: ['Smart Book dashboard', 'Official memos', 'Manage memos', 'Manage applications', 'Manage users'],
       },
     ],
+    governmentProjectContent: [
+      {
+        category: 'Government meeting system',
+        summary: 'A meeting operations system for North Sumatra government offices, with a React web interface, Flutter app, and Go API connected to Zoom accounts.',
+        impact: 'Office requests, admin approval, account monitoring, and meeting invitations share one workflow.',
+        contribution: 'Built web and mobile request and monitoring flows, plus API support for authentication, meeting approval, schedules, and recordings.',
+        screenshots: ['Meeting invitation preview with simulated data', 'Schedule monitoring preview with simulated data'],
+      },
+    ],
     tourismCaptions: ['SUMUT Cerdas home', 'Tourist destinations', 'Bawomataluo Village detail', 'Maimun Palace detail', 'North Sumatra event calendar'],
     experienceContent: [
       {
         period: 'Jul 2026 — Present',
         role: 'Backend Developer',
         company: 'Dinas Komunikasi dan Informatika Provinsi Sumatera Utara',
-        description: 'Developing the Tourism Service in the SUMUT Cerdas microservices ecosystem. Working on tourism catalog APIs, cross category nearby search with Redis Geospatial, and SSO authenticated bookmarks and itineraries.',
+        description: 'Developing the SUMUT Cerdas Tourism Service, web, mobile, and API components of a government meeting system, and the KPID/KI attendance backend with location and face verification.',
       },
       {
         period: 'Feb 2025 — Present',

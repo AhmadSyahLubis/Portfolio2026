@@ -91,6 +91,8 @@ h1 em,h2 em{font-style:normal;color:var(--teal)}
 .project-org h3 small{display:block;color:#b5cbd1;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:0;margin-top:4px}
 .project-org p{font-size:12px;line-height:1.7;color:#b5cbd1;margin:0;padding-left:24px;border-left:1px solid #52707b}
 .project-brief{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;padding:42px 46px;background:#fff;border:1px solid #dbe5e7}
+.attendance-brief,.government-projects{margin-top:18px}
+.attendance-brief .tags{margin:24px 0 0}
 .project-brief-label{color:#168c7a}
 .project-brief h4{font-size:clamp(1.75rem,2.8vw,2.6rem);line-height:1.2;letter-spacing:-.05em;margin:20px 0 14px}
 .project-brief-main p{max-width:490px;color:#607381;font-size:15px;line-height:1.75;margin:0}
@@ -130,6 +132,7 @@ h1 em,h2 em{font-style:normal;color:var(--teal)}
 .browser-top{height:37px;display:flex;align-items:center;gap:10px;background:#f6f8f9;border-bottom:1px solid #d5e0e4;color:#72818c;font-size:10px;font-weight:700;padding:0 13px}
 .browser-top>span{flex:1;text-align:center;padding-right:27px}
 .browser-dots{display:flex;gap:4px}.browser-dots i{display:block;width:6px;height:6px;background:#b8c7ce;border-radius:50%}.browser-dots i:first-child{background:#54c6b3}
+.gallery-image-link{display:block}
 .gallery-image{width:100%;aspect-ratio:16/10;object-fit:contain;background:#e7edef}
 .gallery-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#435968;font-size:12px;font-weight:700}
 .gallery-actions{display:flex;align-items:center;gap:6px;margin-left:auto}.gallery-count{font-family:Manrope,sans-serif;font-size:11px;font-weight:800;margin-right:10px;white-space:nowrap}

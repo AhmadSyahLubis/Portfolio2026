@@ -51,6 +51,22 @@ export const projects = [
   },
 ];
 
+export const governmentProjects = [
+  {
+    number: '03',
+    title: 'Zoom Monitor Diskominfo',
+    category: 'Sistem rapat daring instansi',
+    summary: 'Sistem pengelolaan rapat daring untuk OPD Sumatera Utara, dengan antarmuka web React, aplikasi Flutter, dan API Go yang terhubung ke akun Zoom.',
+    impact: 'Pengajuan OPD, validasi admin, monitoring akun, dan undangan rapat berada dalam satu alur kerja.',
+    contribution: 'Mengembangkan alur pengajuan dan monitoring di web dan mobile, serta API untuk autentikasi, persetujuan rapat, jadwal, dan rekaman.',
+    stack: ['React', 'TypeScript', 'Flutter', 'Dart', 'Go', 'PostgreSQL', 'Redis', 'Zoom API'],
+    screenshots: [
+      { src: '/assets/project/zoom-monitor-diskominfo/invitation-preview.png', caption: 'Pratinjau undangan rapat dengan data simulasi' },
+      { src: '/assets/project/zoom-monitor-diskominfo/monitoring-preview.png', caption: 'Pratinjau monitoring jadwal dengan data simulasi' },
+    ],
+  },
+];
+
 export const tourismScreenshots = [
   { src: '/assets/project/sumut-cerdas/home-culture.png', caption: 'Beranda Sumut Cerdas' },
   { src: '/assets/project/sumut-cerdas/destinations.png', caption: 'Daftar destinasi wisata' },
@@ -65,7 +81,7 @@ export const experience = [
     role: 'Backend Developer',
     company: 'Dinas Komunikasi dan Informatika Provinsi Sumatera Utara',
     logo: '/assets/logos/pemprov-sumut.png',
-    description: 'Mengembangkan Service Pariwisata dalam ekosistem microservices SUMUT Cerdas. Menangani API katalog wisata, pencarian nearby lintas kategori berbasis Redis Geospatial, serta fitur bookmark dan itinerary dengan autentikasi SSO.',
+    description: 'Mengembangkan Service Pariwisata SUMUT Cerdas, komponen web, mobile, dan API sistem rapat daring, serta backend absensi KPID/KI dengan validasi lokasi dan verifikasi wajah.',
   },
   {
     period: 'Feb 2025 \u2014 Sekarang',
@@ -85,9 +101,9 @@ export const experience = [
 ];
 
 export const skillGroups = [
-  { label: 'Backend & data', skills: ['Laravel', 'PHP', 'Go (Golang)', 'REST API', 'MySQL', 'PostgreSQL', 'Redis', 'SQL', 'JSON'] },
-  { label: 'Frontend web', skills: ['React', 'Astro', 'Vue.js', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'Livewire', 'Alpine.js', 'Axios', 'Vite'] },
-  { label: 'Mobile', skills: ['Flutter', 'Dart', 'Integrasi REST API', 'JSON', 'Responsive UI'] },
+  { label: 'Backend & data', skills: ['Laravel', 'PHP', 'Go (Golang)', 'Express', 'TypeScript', 'REST API', 'MySQL', 'PostgreSQL', 'PostGIS', 'Redis', 'SQL', 'JSON'] },
+  { label: 'Frontend web', skills: ['React', 'Astro', 'Vue.js', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'Livewire', 'Alpine.js', 'Axios', 'Vite'] },
+  { label: 'Mobile', skills: ['Flutter', 'Dart', 'Riverpod', 'Integrasi REST API', 'JSON', 'Responsive UI'] },
   { label: 'Engineering practices', skills: ['Docker', 'Git / GitHub', 'UML', 'Wireframing', 'Testing & debugging', 'Deployment', 'Maintenance', 'Laragon'] },
 ];
 

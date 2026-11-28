@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import ProjectCard from './ProjectCard.astro';
-import { profile, projects, tourismScreenshots, experience, skillGroups, certifications, displayImage, displayLogo } from '../data/portfolio.js';
+import { profile, projects, governmentProjects, tourismScreenshots, experience, skillGroups, certifications, displayImage, displayLogo } from '../data/portfolio.js';
 import { copy } from '../data/i18n.js';
 
 const { lang } = Astro.props as { lang: 'id' | 'en' };
@@ -13,6 +13,13 @@ const localizedProjects = lang === 'en' ? projects.map((project, index) => ({
   ...copy.en.projectContent[index],
   screenshots: project.screenshots.map((shot, shotIndex) => ({ ...shot, caption: copy.en.projectContent[index].screenshots[shotIndex] })),
 })) : projects.map((project, index) => ({ ...project, category: copy.id.projects.projectCategories[index] }));
+const localizedGovernmentProjects = lang === 'en'
+  ? governmentProjects.map((project, index) => ({
+    ...project,
+    ...copy.en.governmentProjectContent[index],
+    screenshots: project.screenshots.map((shot, shotIndex) => ({ ...shot, caption: copy.en.governmentProjectContent[index].screenshots[shotIndex] })),
+  }))
+  : governmentProjects;
 const localizedTourismScreenshots = lang === 'en'
   ? tourismScreenshots.map((shot, index) => ({ ...shot, caption: copy.en.tourismCaptions[index] }))
   : tourismScreenshots;
@@ -136,6 +143,11 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
                 </div>
               </div>
             </article>
+            <article class="project-brief attendance-brief">
+              <div class="project-brief-main"><span class="project-brief-label">{t.projects.attendanceLabel}</span><h4>{t.projects.attendanceTitle}</h4><p>{t.projects.attendanceIntro}</p><ul class="tags" aria-label={t.projectCard.technologies}>{['Express 5', 'TypeScript', 'PostgreSQL', 'PostGIS', 'Redis', 'ONNX'].map((tag) => <li>{tag}</li>)}</ul></div>
+              <div class="project-brief-detail"><span>{t.projects.attendanceScope}</span>{t.projects.attendanceDetails.map((detail) => <p>{detail}</p>)}</div>
+            </article>
+            <div class="projects-list government-projects">{localizedGovernmentProjects.map((project) => <ProjectCard project={project} labels={t.projectCard} />)}</div>
           </section>
         </div>
       </section>
@@ -175,6 +187,7 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
         if (!data?.textContent) return;
         const shots = JSON.parse(data.textContent);
         const image = gallery.querySelector('.gallery-image');
+        const fullLink = gallery.querySelector('.gallery-image-link');
         const caption = gallery.querySelector('.gallery-caption');
         const count = gallery.querySelector('.gallery-count');
         const prev = gallery.querySelector('.gallery-prev');
@@ -183,6 +196,7 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
         const show = (newIndex: number) => {
           index = newIndex;
           if (image instanceof HTMLImageElement) { image.src = shots[index].src; image.alt = `${gallery.closest('.project-card')?.querySelector('h4')?.textContent}: ${shots[index].caption}`; }
+          if (fullLink instanceof HTMLAnchorElement) { fullLink.href = shots[index].fullSrc; fullLink.setAttribute('aria-label', `${fullLink.dataset.openStart} ${image instanceof HTMLImageElement ? image.alt : shots[index].caption} ${fullLink.dataset.openEnd}`); }
           if (caption) caption.textContent = shots[index].caption;
           if (count) count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
           if (prev instanceof HTMLButtonElement) prev.disabled = index === 0;
