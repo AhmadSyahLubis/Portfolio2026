@@ -133,7 +133,7 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
             <article class="project-brief">
               <div class="project-brief-main"><span class="project-brief-label">{t.projects.tourismLabel}</span><h4>{t.projects.tourismTitle}</h4><p>{t.projects.tourismIntro}</p><a class="text-link project-brief-link" href="https://sumutcerdas.web.id/" target="_blank" rel="noopener noreferrer" aria-label={t.projects.tourismSiteAria}>{t.projects.tourismSite}</a></div>
               <div class="project-brief-detail"><span>{t.projects.tourismScope}</span>{t.projects.tourismDetails.map((detail) => <p>{detail}</p>)}</div>
-              <ProjectGallery label={t.projects.galleryLabel} title={t.projects.galleryTitle} hint={t.projects.galleryHint} shots={localizedTourismScreenshots} ariaStart={t.projects.galleryOpenStart} ariaEnd={t.projects.galleryOpenEnd} />
+              <ProjectGallery label={t.projects.galleryLabel} title={t.projects.galleryTitle} hint={t.projects.galleryHint} shots={localizedTourismScreenshots} ariaStart={t.projects.galleryOpenStart} ariaEnd={t.projects.galleryOpenEnd} className="sumut-gallery" variant="web" />
             </article>
             <article class="project-brief zoom-brief">
               <div class="project-brief-main"><span class="project-brief-label">{t.projects.zoomLabel}</span><h4>{t.projects.zoomTitle}</h4><p>{t.projects.zoomIntro}</p><ul class="tags" aria-label={t.projectCard.technologies}>{['Go', 'PostgreSQL', 'Redis', 'Zoom API', 'React', 'TypeScript', 'Flutter', 'Riverpod'].map((tag) => <li>{tag}</li>)}</ul></div>
