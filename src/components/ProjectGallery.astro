@@ -3,6 +3,7 @@ import { displayImage } from '../data/portfolio.js';
 import LaptopFrame from './LaptopFrame.astro';
 
 type Shot = { src: string; caption: string };
+type Controls = { previous: string; next: string; previousAria: string; nextAria: string };
 type Props = {
   label: string;
   title: string;
@@ -10,32 +11,40 @@ type Props = {
   shots: Shot[];
   ariaStart: string;
   ariaEnd: string;
+  controls: Controls;
   className?: string;
-  variant?: 'standard' | 'web' | 'mobile';
+  variant: 'web' | 'mobile';
 };
 
-const { label, title, hint, shots, ariaStart, ariaEnd, className, variant = 'standard' } = Astro.props;
+const { label, title, hint, shots, ariaStart, ariaEnd, controls, className, variant } = Astro.props;
+const first = shots[0];
+const displayShots = shots.map((shot) => ({ ...shot, fullSrc: shot.src, src: displayImage(shot.src) }));
 ---
 
-<div class:list={['tourism-gallery', className, variant === 'web' && 'zoom-web-gallery', variant === 'mobile' && 'zoom-mobile-gallery']}>
+<div class:list={['tourism-gallery', className]}>
   <div class="tourism-gallery-heading"><div><span class="project-brief-label">{label}</span><h5>{title}</h5></div><p>{hint}</p></div>
-  <div class="tourism-gallery-grid">
-    {shots.map((shot, index) => <a class:list={['tourism-shot', variant === 'standard' && index === 0 && 'tourism-shot--featured']} href={shot.src} target="_blank" rel="noopener noreferrer" aria-label={`${ariaStart} ${shot.caption} ${ariaEnd}`}>
+  <div class:list={['project-gallery-stage', variant === 'mobile' && 'project-gallery-stage--mobile']} data-gallery data-gallery-title={title} data-gallery-index="0">
+    <div class="device-preview">
       {variant === 'web' ? (
-        <div class="device-preview">
-          <LaptopFrame><img src={displayImage(shot.src)} alt="" loading="lazy" decoding="async" /></LaptopFrame>
-        </div>
-      ) : variant === 'mobile' ? (
-        <div class="device-preview">
-          <div class="phone-device">
-            <span class="phone-island" aria-hidden="true"></span>
-            <div class="phone-screen"><img src={displayImage(shot.src)} alt="" loading="lazy" decoding="async" /></div>
-          </div>
-        </div>
+        <LaptopFrame>
+          {className === 'sumut-gallery' && <img class="gallery-image-backdrop" src={displayShots[0].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+          <a class="gallery-image-link" href={first.src} target="_blank" rel="noopener noreferrer" data-open-start={ariaStart} data-open-end={ariaEnd} aria-label={`${ariaStart} ${title}: ${first.caption} ${ariaEnd}`}><img class="gallery-image" src={displayShots[0].src} alt={`${title}: ${first.caption}`} loading="lazy" decoding="async" /></a>
+        </LaptopFrame>
       ) : (
-        <div class="tourism-shot-frame"><img src={displayImage(shot.src)} alt="" loading="lazy" decoding="async" /></div>
+        <div class="phone-device">
+          <span class="phone-island" aria-hidden="true"></span>
+          <div class="phone-screen"><a class="gallery-image-link" href={first.src} target="_blank" rel="noopener noreferrer" data-open-start={ariaStart} data-open-end={ariaEnd} aria-label={`${ariaStart} ${title}: ${first.caption} ${ariaEnd}`}><img class="gallery-image" src={displayShots[0].src} alt={`${title}: ${first.caption}`} loading="lazy" decoding="async" /></a></div>
+        </div>
       )}
-      <span class="tourism-shot-caption"><span>{String(index + 1).padStart(2, '0')} / {shot.caption}</span></span>
-    </a>)}
+    </div>
+    <div class="gallery-controls">
+      <span class="gallery-caption" aria-live="polite">{first.caption}</span>
+      <div class="gallery-actions">
+        <span class="gallery-count" aria-live="polite">01 / {String(shots.length).padStart(2, '0')}</span>
+        <button type="button" class="gallery-prev" aria-label={`${controls.previousAria} ${title}`} disabled>{controls.previous}</button>
+        <button type="button" class="gallery-next" aria-label={`${controls.nextAria} ${title}`}>{controls.next}</button>
+      </div>
+    </div>
+    <script type="application/json" class="gallery-data" set:html={JSON.stringify(displayShots)} />
   </div>
 </div>
