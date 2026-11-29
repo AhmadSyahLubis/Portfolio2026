@@ -1,4 +1,11 @@
-<div class="laptop-device">
-  <div class="laptop-lid"><div class="laptop-screen"><slot /></div></div>
+---
+const { browserLabel } = Astro.props as { browserLabel?: string };
+---
+
+<div class:list={['laptop-device', browserLabel && 'laptop-device--browser']}>
+  <div class="laptop-lid"><div class="laptop-screen">
+    {browserLabel && <div class="laptop-browser-bar" aria-hidden="true"><span class="laptop-browser-dots"><i></i><i></i><i></i></span><span class="laptop-browser-address">{browserLabel}</span><span class="laptop-browser-menu">⋯</span></div>}
+    <slot />
+  </div></div>
   <div class="laptop-base" aria-hidden="true"></div>
 </div>

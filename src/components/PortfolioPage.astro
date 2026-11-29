@@ -133,7 +133,7 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
             <article class="project-brief">
               <div class="project-brief-main"><span class="project-brief-label">{t.projects.tourismLabel}</span><h4>{t.projects.tourismTitle}</h4><p>{t.projects.tourismIntro}</p><a class="text-link project-brief-link" href="https://sumutcerdas.web.id/" target="_blank" rel="noopener noreferrer" aria-label={t.projects.tourismSiteAria}>{t.projects.tourismSite}</a></div>
               <div class="project-brief-detail"><span>{t.projects.tourismScope}</span>{t.projects.tourismDetails.map((detail) => <p>{detail}</p>)}</div>
-              <ProjectGallery label={t.projects.galleryLabel} title={t.projects.galleryTitle} hint={t.projects.galleryHint} shots={localizedTourismScreenshots} ariaStart={t.projects.galleryOpenStart} ariaEnd={t.projects.galleryOpenEnd} controls={t.projectCard} className="sumut-gallery" variant="web" />
+              <ProjectGallery label={t.projects.galleryLabel} title={t.projects.galleryTitle} hint={t.projects.galleryHint} shots={localizedTourismScreenshots} ariaStart={t.projects.galleryOpenStart} ariaEnd={t.projects.galleryOpenEnd} controls={t.projectCard} variant="web" browserLabel="sumutcerdas.web.id" />
             </article>
             <article class="project-brief zoom-brief">
               <div class="project-brief-main"><span class="project-brief-label">{t.projects.zoomLabel}</span><h4>{t.projects.zoomTitle}</h4><p>{t.projects.zoomIntro}</p><ul class="tags" aria-label={t.projectCard.technologies}>{['Go', 'PostgreSQL', 'Redis', 'Zoom API', 'React', 'TypeScript', 'Flutter', 'Riverpod'].map((tag) => <li>{tag}</li>)}</ul></div>
@@ -188,7 +188,6 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
         if (!data?.textContent) return;
         const shots = JSON.parse(data.textContent);
         const image = gallery.querySelector('.gallery-image');
-        const backdrop = gallery.querySelector('.gallery-image-backdrop');
         const fullLink = gallery.querySelector('.gallery-image-link');
         const caption = gallery.querySelector('.gallery-caption');
         const count = gallery.querySelector('.gallery-count');
@@ -200,7 +199,6 @@ const socialImage = new URL('/assets/optimized/portrait/ahmad-formal-transparent
           const title = gallery instanceof HTMLElement ? gallery.dataset.galleryTitle : '';
           if (gallery instanceof HTMLElement) gallery.dataset.galleryIndex = String(index);
           if (image instanceof HTMLImageElement) { image.src = shots[index].src; image.alt = `${title}: ${shots[index].caption}`; }
-          if (backdrop instanceof HTMLImageElement) backdrop.src = shots[index].src;
           if (fullLink instanceof HTMLAnchorElement) { fullLink.href = shots[index].fullSrc; fullLink.setAttribute('aria-label', `${fullLink.dataset.openStart} ${image instanceof HTMLImageElement ? image.alt : shots[index].caption} ${fullLink.dataset.openEnd}`); }
           if (caption) caption.textContent = shots[index].caption;
           if (count) count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;

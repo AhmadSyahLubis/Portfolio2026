@@ -12,22 +12,21 @@ type Props = {
   ariaStart: string;
   ariaEnd: string;
   controls: Controls;
-  className?: string;
   variant: 'web' | 'mobile';
+  browserLabel?: string;
 };
 
-const { label, title, hint, shots, ariaStart, ariaEnd, controls, className, variant } = Astro.props;
+const { label, title, hint, shots, ariaStart, ariaEnd, controls, variant, browserLabel } = Astro.props;
 const first = shots[0];
 const displayShots = shots.map((shot) => ({ ...shot, fullSrc: shot.src, src: displayImage(shot.src) }));
 ---
 
-<div class:list={['tourism-gallery', className]}>
+<div class="tourism-gallery">
   <div class="tourism-gallery-heading"><div><span class="project-brief-label">{label}</span><h5>{title}</h5></div><p>{hint}</p></div>
   <div class:list={['project-gallery-stage', variant === 'mobile' && 'project-gallery-stage--mobile']} data-gallery data-gallery-title={title} data-gallery-index="0">
     <div class="device-preview">
       {variant === 'web' ? (
-        <LaptopFrame>
-          {className === 'sumut-gallery' && <img class="gallery-image-backdrop" src={displayShots[0].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+        <LaptopFrame browserLabel={browserLabel}>
           <a class="gallery-image-link" href={first.src} target="_blank" rel="noopener noreferrer" data-open-start={ariaStart} data-open-end={ariaEnd} aria-label={`${ariaStart} ${title}: ${first.caption} ${ariaEnd}`}><img class="gallery-image" src={displayShots[0].src} alt={`${title}: ${first.caption}`} loading="lazy" decoding="async" /></a>
         </LaptopFrame>
       ) : (
