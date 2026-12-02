@@ -135,6 +135,8 @@ const needsBackdrop = variant === 'web' && (fitMode === 'contain-backdrop' || fi
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    if (gallery.dataset.galleryInit) return;
+    gallery.dataset.galleryInit = '1';
     const dataEl = gallery.querySelector('.gallery-data');
     if (!dataEl?.textContent) return;
     const shots = JSON.parse(dataEl.textContent) as { src: string; fullSrc: string; caption: string; w: number; h: number }[];

@@ -36,7 +36,6 @@ const alternateIdUrl = new URL(alternateIdPath, siteBase).href;
 const alternateEnUrl = new URL(alternateEnPath, siteBase).href;
 const socialImage = new URL('/assets/og-card.png', siteBase).href;
 const homeHref = lang === 'en' ? '/en/' : '/';
-const caseStudyPrefix = lang === 'en' ? '/en/projects/' : '/projects/';
 const navTargets = ['about', 'projects', 'experience', 'certifications', 'contact'];
 
 const structuredData = {
@@ -161,7 +160,7 @@ const structuredData = {
           <ul class="footer-list">
             {caseStudies.map((study) => (
               <li>
-                <a href={`${caseStudyPrefix}${study.slug}/`}>
+                <a href={isHome ? `#project-${study.slug}` : `${homeHref}#project-${study.slug}`}>
                   <span class="mono-idx">{study.number}</span> {study.title}
                 </a>
               </li>

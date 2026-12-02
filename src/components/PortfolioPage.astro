@@ -1,13 +1,58 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InspectionDeck from './InspectionDeck.astro';
-import { profile, experience, skillGroups, certifications, displayImage, displayLogo } from '../data/portfolio.js';
+import ProjectCard from './ProjectCard.astro';
+import ProjectGallery from './ProjectGallery.astro';
+import {
+  profile,
+  organizations,
+  projects,
+  caseStudies,
+  zoomWebScreenshots,
+  zoomMobileScreenshots,
+  tourismScreenshots,
+  experience,
+  skillGroups,
+  certifications,
+  displayImage,
+  displayLogo,
+} from '../data/portfolio.js';
 import { copy } from '../data/i18n.js';
 
 const { lang } = Astro.props as { lang: 'id' | 'en' };
 const t = copy[lang];
 const cvUrl = lang === 'en' ? profile.cvEn : profile.cv;
 const cvFilename = lang === 'en' ? 'Ahmad_Syah_Lubis_CV_EN.pdf' : 'Ahmad_Syah_Lubis_CV.pdf';
+
+const localizedProjects = projects.map((project) => {
+  const c = t.caseStudyContent[project.slug as 'zoom-monitor' | 'smart-book'];
+  return {
+    ...project,
+    category: c.category,
+    summary: c.summary,
+    impact: c.impact,
+    contribution: c.contribution,
+    screenshots: project.screenshots.map((shot, idx) => ({
+      ...shot,
+      caption: c.captions[idx] ?? shot.caption,
+    })),
+  };
+});
+
+const tourismCaptions = t.caseStudyContent['sumut-cerdas-tourism'].captions;
+const localizedTourismScreenshots = tourismScreenshots.map((shot, idx) => ({
+  ...shot,
+  caption: tourismCaptions[idx] ?? shot.caption,
+}));
+
+const meetingContent = t.caseStudyContent['virtual-meeting'];
+const localizedZoomWebScreenshots = zoomWebScreenshots.map((shot, idx) => ({
+  ...shot,
+  caption: meetingContent.webCaptions[idx] ?? shot.caption,
+}));
+const localizedZoomMobileScreenshots = zoomMobileScreenshots.map((shot, idx) => ({
+  ...shot,
+  caption: meetingContent.mobileCaptions[idx] ?? shot.caption,
+}));
 
 const localizedExperience = lang === 'en'
   ? experience.map((job, index) => ({ ...job, ...copy.en.experienceContent[index] }))
@@ -106,7 +151,176 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
         </div>
         <p>{t.projects.intro}</p>
       </div>
-      <InspectionDeck lang={lang} />
+
+      <nav class="project-jump-nav" aria-label={t.deck.ledgerAria}>
+        {caseStudies.map((study) => (
+          <a class="project-jump-link" href={`#project-${study.slug}`}>
+            <span class="mono-idx">{study.number}</span>
+            <span>{study.title}</span>
+          </a>
+        ))}
+      </nav>
+
+      <section class="project-group" aria-labelledby="palmco-title">
+        <div class="project-org">
+          <div class="project-org-logo project-org-logo--palmco">
+            <img
+              src={displayLogo(organizations.palmco.logo)}
+              alt=""
+              width={organizations.palmco.logoWidth}
+              height={organizations.palmco.logoHeight}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="project-org-identity">
+            <span>{t.projects.palmcoOverline}</span>
+            <h3 id="palmco-title">{organizations.palmco.name} <small>{organizations.palmco.unit}</small></h3>
+          </div>
+          <p>{t.projects.palmcoSummary}</p>
+        </div>
+        <div class="projects-list">
+          {localizedProjects.map((project) => <ProjectCard project={project} labels={t.projectCard} />)}
+        </div>
+      </section>
+
+      <section class="project-group" aria-labelledby="diskominfo-title">
+        <div class="project-org">
+          <div class="project-org-logo project-org-logo--diskominfo">
+            <img
+              src={displayLogo(organizations.diskominfo.logo)}
+              alt=""
+              width={organizations.diskominfo.logoWidth}
+              height={organizations.diskominfo.logoHeight}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="project-org-identity">
+            <span>{t.projects.governmentOverline}</span>
+            <h3 id="diskominfo-title">{organizations.diskominfo.name} <small>{organizations.diskominfo.unit}</small></h3>
+          </div>
+          <p>{t.projects.governmentSummary}</p>
+        </div>
+
+        <article class="project-brief" id="project-sumut-cerdas-tourism">
+          <div class="project-brief-main">
+            <span class="project-brief-label"><span class="mono-idx">03</span> · {t.projects.tourismLabel}</span>
+            <h4>{t.projects.tourismTitle}</h4>
+            <p>{t.projects.tourismIntro}</p>
+            <a
+              class="text-link project-brief-link"
+              href="https://sumutcerdas.web.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.projects.tourismSiteAria}
+            >
+              {t.projects.tourismSite}
+            </a>
+          </div>
+          <div class="project-brief-detail">
+            <span>{t.projects.tourismScope}</span>
+            {t.projects.tourismDetails.map((detail) => <p>{detail}</p>)}
+          </div>
+          <ProjectGallery
+            label={t.projects.galleryLabel}
+            title={t.projects.galleryTitle}
+            hint={t.projects.galleryHint}
+            shots={localizedTourismScreenshots}
+            ariaStart={t.projects.galleryOpenStart}
+            ariaEnd={t.projects.galleryOpenEnd}
+            controls={t.projectCard}
+            className="sumut-gallery"
+            variant="web"
+            fitMode="cover-first-contain"
+          />
+        </article>
+
+        <article class="project-brief zoom-brief" id="project-virtual-meeting">
+          <div class="project-brief-main">
+            <span class="project-brief-label"><span class="mono-idx">04</span> · {t.projects.zoomLabel}</span>
+            <h4>{t.projects.zoomTitle}</h4>
+            <p>{t.projects.zoomIntro}</p>
+            <ul class="tags" aria-label={t.projectCard.technologies}>
+              {['Go', 'PostgreSQL', 'Redis', 'Zoom API', 'React', 'TypeScript', 'Flutter', 'Riverpod'].map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="project-brief-detail">
+            <span>{t.projects.zoomBackendLabel}</span>
+            {t.projects.zoomBackendDetails.map((detail) => <p>{detail}</p>)}
+          </div>
+          <div class="zoom-workstreams">
+            <div>
+              <span class="project-brief-label">{t.projects.zoomWebLabel}</span>
+              <p>{t.projects.zoomWebDescription}</p>
+            </div>
+            <div>
+              <span class="project-brief-label">{t.projects.zoomMobileLabel}</span>
+              <p>{t.projects.zoomMobileDescription}</p>
+            </div>
+          </div>
+          <div class="dual-gallery-grid">
+            <ProjectGallery
+              label={t.projects.zoomWebLabel}
+              title={t.projects.zoomWebGalleryTitle}
+              hint={t.projects.zoomGalleryHint}
+              shots={localizedZoomWebScreenshots}
+              ariaStart={t.projects.galleryOpenStart}
+              ariaEnd={t.projects.galleryOpenEnd}
+              controls={t.projectCard}
+              variant="web"
+              fitMode="cover"
+            />
+            <ProjectGallery
+              label={t.projects.zoomMobileLabel}
+              title={t.projects.zoomMobileGalleryTitle}
+              hint={t.projects.zoomGalleryHint}
+              shots={localizedZoomMobileScreenshots}
+              ariaStart={t.projects.galleryOpenStart}
+              ariaEnd={t.projects.galleryOpenEnd}
+              controls={t.projectCard}
+              variant="mobile"
+              fitMode="cover"
+            />
+          </div>
+        </article>
+
+        <article class="project-brief attendance-brief" id="project-kpid-attendance-api">
+          <div class="project-brief-main">
+            <span class="project-brief-label"><span class="mono-idx">05</span> · {t.projects.attendanceLabel}</span>
+            <h4>{t.projects.attendanceTitle}</h4>
+            <p>{t.projects.attendanceIntro}</p>
+            <ul class="tags" aria-label={t.projectCard.technologies}>
+              {['Express 5', 'TypeScript', 'PostgreSQL', 'PostGIS', 'Redis', 'ONNX'].map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="project-brief-detail">
+            <span>{t.projects.attendanceScope}</span>
+            {t.projects.attendanceDetails.map((detail) => <p>{detail}</p>)}
+          </div>
+          <div class="arch-stage arch-stage--brief">
+            <div class="arch-stage-top">
+              <span class="arch-stage-kicker">{t.deck.architectureLabel}</span>
+              <span class="arch-stage-status">{t.deck.architectureBadge}</span>
+            </div>
+            <h5 class="arch-stage-heading">{t.deck.architectureTitle}</h5>
+            <div class="arch-stages-grid">
+              {t.deck.architectureStages.map((stage) => (
+                <div class="arch-node">
+                  <span class="arch-node-code">{stage.code}</span>
+                  <strong>{stage.title}</strong>
+                  <p>{stage.detail}</p>
+                </div>
+              ))}
+            </div>
+            <p class="arch-stage-note">{t.deck.architectureNote}</p>
+          </div>
+        </article>
+      </section>
     </div>
   </section>
 
