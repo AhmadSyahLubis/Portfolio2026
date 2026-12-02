@@ -32,13 +32,15 @@ if portrait.exists():
 
 # Optimize pattern
 pattern = ROOT / "patterns" / "ornamental-scroll.png"
-if pattern.exists():
-    target = OUTPUT / "patterns" / "ornamental-scroll.webp"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(pattern) as image:
-        image.thumbnail((800, 800), Image.Resampling.LANCZOS)
-        image.save(target, "WEBP", quality=72, method=6)
-    print(f"pattern: {target.stat().st_size // 1024} KB")
+pattern_target = OUTPUT / "patterns" / "ornamental-scroll.webp"
+pattern_source = pattern if pattern.exists() else pattern_target
+if pattern_source.exists():
+    pattern_target.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(pattern_source) as image:
+        image = image.convert("LA").convert("RGBA") if "A" in image.getbands() else image.convert("L")
+        image.thumbnail((320, 320), Image.Resampling.LANCZOS)
+        image.save(pattern_target, "WEBP", quality=35, alpha_quality=25, method=6)
+    print(f"pattern: {pattern_target.stat().st_size // 1024} KB")
 
 # Optimize logos
 for logo in (ROOT / "logos").glob("*.png"):

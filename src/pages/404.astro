@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { copy } from '../data/i18n.js';
+
+const t = copy.id;
+const tEn = copy.en;
+---
+
+<BaseLayout
+  lang="id"
+  title="404 · Ahmad Syah Lubis"
+  description={t.notFound.body}
+  canonicalPath="/404.html"
+  alternateIdPath="/"
+  alternateEnPath="/en/"
+  headerTheme="dark"
+  noindex={true}
+>
+  <section class="notfound-section" data-hero-sentinel aria-labelledby="notfound-title">
+    <div class="container notfound-layout">
+      <div class="notfound-code" aria-hidden="true">404</div>
+      <div class="notfound-copy">
+        <span class="eyebrow eyebrow--dark"><span class="eyebrow-line"></span> {t.notFound.eyebrow}</span>
+        <h1 id="notfound-title">{t.notFound.title}</h1>
+        <p>{t.notFound.body}</p>
+        <p class="notfound-en">{tEn.notFound.title} {tEn.notFound.body}</p>
+        <div class="notfound-actions">
+          <a class="button button-primary" href="/">{t.notFound.backId}</a>
+          <a class="button button-secondary" href="/en/">{t.notFound.backEn}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

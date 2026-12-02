@@ -1,0 +1,254 @@
+---
+import '../styles/global.css';
+import { profile, caseStudies } from '../data/portfolio.js';
+import { copy } from '../data/i18n.js';
+
+type Props = {
+  lang: 'id' | 'en';
+  title: string;
+  description: string;
+  socialDescription?: string;
+  canonicalPath: string;
+  alternateIdPath: string;
+  alternateEnPath: string;
+  headerTheme?: 'dark' | 'light';
+  isHome?: boolean;
+  noindex?: boolean;
+};
+
+const {
+  lang,
+  title,
+  description,
+  socialDescription = description,
+  canonicalPath,
+  alternateIdPath,
+  alternateEnPath,
+  headerTheme = 'dark',
+  isHome = false,
+  noindex = false,
+} = Astro.props;
+
+const t = copy[lang];
+const siteBase = Astro.site ?? new URL('https://portfolio-ahmadsyahlubis.vercel.app');
+const canonicalUrl = new URL(canonicalPath, siteBase).href;
+const alternateIdUrl = new URL(alternateIdPath, siteBase).href;
+const alternateEnUrl = new URL(alternateEnPath, siteBase).href;
+const socialImage = new URL('/assets/og-card.png', siteBase).href;
+const homeHref = lang === 'en' ? '/en/' : '/';
+const caseStudyPrefix = lang === 'en' ? '/en/projects/' : '/projects/';
+const navTargets = ['about', 'projects', 'experience', 'certifications', 'contact'];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.role,
+      url: new URL('/', siteBase).href,
+      email: `mailto:${profile.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Medan',
+        addressCountry: 'ID',
+      },
+      sameAs: [profile.linkedin, profile.github, profile.instagram],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Ahmad Syah Lubis — Software Engineer',
+      url: new URL('/', siteBase).href,
+      inLanguage: ['id', 'en'],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1926" />
+    <meta name="google-site-verification" content="NSAZf1ubVbGkMWL8KudH7CIOUzNsdBz0lxqnXZV2CD0" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && <link rel="alternate" hreflang="id" href={alternateIdUrl} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={alternateEnUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={alternateIdUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={socialDescription} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.meta.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={socialDescription} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header" data-nav-theme={headerTheme}>
+      <div class="container nav-shell">
+        <a class="brand" href={isHome ? '#top' : homeHref} aria-label={t.brandAria}>
+          <span class="brand-mark">AS<span>.</span></span>
+          <span class="brand-name">Ahmad Syah<br />Lubis</span>
+        </a>
+        <nav class="topbar-nav" aria-label={t.navAria}>
+          {navTargets.map((target, index) => (
+            <a href={isHome ? `#${target}` : `${homeHref}#${target}`}>{t.nav[index]}</a>
+          ))}
+        </nav>
+        <nav class="language-switch" aria-label={t.languageAria}>
+          <a
+            href={alternateIdPath}
+            data-lang-switch={isHome ? 'true' : undefined}
+            aria-label="Bahasa Indonesia"
+            aria-current={lang === 'id' ? 'page' : undefined}
+          >ID</a>
+          <a
+            href={alternateEnPath}
+            data-lang-switch={isHome ? 'true' : undefined}
+            aria-label="English"
+            aria-current={lang === 'en' ? 'page' : undefined}
+          >EN</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href={isHome ? '#top' : homeHref} aria-label={t.brandAria}>
+            <span class="brand-mark">AS<span>.</span></span>
+            <span class="brand-name">Ahmad Syah<br />Lubis</span>
+          </a>
+          <p class="footer-tagline">{t.footer.tagline}</p>
+          <p class="footer-status"><span class="status-dot" aria-hidden="true"></span>{t.footer.status}</p>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">{t.footer.navTitle}</span>
+          <ul class="footer-list">
+            {navTargets.map((target, index) => (
+              <li><a href={isHome ? `#${target}` : `${homeHref}#${target}`}>{t.nav[index]}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">{t.footer.caseStudiesTitle}</span>
+          <ul class="footer-list">
+            {caseStudies.map((study) => (
+              <li>
+                <a href={`${caseStudyPrefix}${study.slug}/`}>
+                  <span class="mono-idx">{study.number}</span> {study.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">{t.footer.connectTitle}</span>
+          <ul class="footer-list">
+            <li><a href={`mailto:${profile.email}`}>Email</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={profile.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>&copy; {new Date().getFullYear()} Ahmad Syah Lubis</span>
+        <div class="footer-bottom-actions">
+          <a class="footer-lang-link" href={lang === 'id' ? alternateEnPath : alternateIdPath}>
+            {lang === 'id' ? 'English Version' : 'Versi Bahasa Indonesia'}
+          </a>
+          <a class="footer-top-link" href="#top">{t.footer.backToTop}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch="true"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const hash = window.location.hash;
+          if (hash && hash !== '#top' && hash !== '#home') {
+            link.href = `${link.pathname}${hash}`;
+          }
+        });
+      });
+
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const heroSentinel = document.querySelector<HTMLElement>('[data-hero-sentinel]');
+      if (header && heroSentinel && 'IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0];
+            header.dataset.navTheme = entry.isIntersecting ? 'dark' : 'light';
+          },
+          { rootMargin: '-88px 0px 0px 0px', threshold: 0.02 }
+        );
+        navObserver.observe(heroSentinel);
+      }
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+      if (!prefersReduced && revealEls.length && 'IntersectionObserver' in window) {
+        const revealPast = () => {
+          for (const el of revealEls) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.98) {
+              el.setAttribute('data-reveal', 'visible');
+            }
+          }
+        };
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                obs.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
+        );
+        for (const el of revealEls) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.98) {
+            el.setAttribute('data-reveal', 'visible');
+          } else {
+            el.setAttribute('data-reveal', 'ready');
+            revealObserver.observe(el);
+          }
+        }
+        window.addEventListener('hashchange', revealPast);
+      } else {
+        revealEls.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+import CaseStudyPage from '../../components/CaseStudyPage.astro';
+import { caseStudies } from '../../data/portfolio.js';
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<CaseStudyPage lang="id" slug={slug} />

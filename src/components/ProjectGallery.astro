@@ -2,7 +2,7 @@
 import { displayImage } from '../data/portfolio.js';
 import LaptopFrame from './LaptopFrame.astro';
 
-type Shot = { src: string; caption: string };
+type Shot = { src: string; caption: string; w: number; h: number };
 type Controls = { previous: string; next: string; previousAria: string; nextAria: string };
 type Props = {
   label: string;
@@ -12,27 +12,108 @@ type Props = {
   ariaStart: string;
   ariaEnd: string;
   controls: Controls;
+  className?: string;
   variant: 'web' | 'mobile';
-  browserLabel?: string;
+  fitMode?: 'contain-backdrop' | 'cover-first-contain' | 'cover';
 };
 
-const { label, title, hint, shots, ariaStart, ariaEnd, controls, variant, browserLabel } = Astro.props;
+const {
+  label,
+  title,
+  hint,
+  shots,
+  ariaStart,
+  ariaEnd,
+  controls,
+  className,
+  variant,
+  fitMode = 'cover',
+} = Astro.props;
+
 const first = shots[0];
-const displayShots = shots.map((shot) => ({ ...shot, fullSrc: shot.src, src: displayImage(shot.src) }));
+const displayShots = shots.map((shot) => ({
+  ...shot,
+  fullSrc: shot.src,
+  src: displayImage(shot.src),
+}));
+const needsBackdrop = variant === 'web' && (fitMode === 'contain-backdrop' || fitMode === 'cover-first-contain');
 ---
 
-<div class="tourism-gallery">
-  <div class="tourism-gallery-heading"><div><span class="project-brief-label">{label}</span><h5>{title}</h5></div><p>{hint}</p></div>
-  <div class:list={['project-gallery-stage', variant === 'mobile' && 'project-gallery-stage--mobile']} data-gallery data-gallery-title={title} data-gallery-index="0">
+<div class:list={['tourism-gallery', className]}>
+  <div class="tourism-gallery-heading">
+    <div>
+      <span class="project-brief-label">{label}</span>
+      <h5>{title}</h5>
+    </div>
+    <p>{hint}</p>
+  </div>
+  <div
+    class:list={['project-gallery-stage', variant === 'mobile' && 'project-gallery-stage--mobile']}
+    data-gallery
+    data-gallery-title={title}
+    data-gallery-index="0"
+    data-fit-mode={fitMode}
+    tabindex="0"
+  >
     <div class="device-preview">
       {variant === 'web' ? (
-        <LaptopFrame browserLabel={browserLabel}>
-          <a class="gallery-image-link" href={first.src} target="_blank" rel="noopener noreferrer" data-open-start={ariaStart} data-open-end={ariaEnd} aria-label={`${ariaStart} ${title}: ${first.caption} ${ariaEnd}`}><img class="gallery-image" src={displayShots[0].src} alt={`${title}: ${first.caption}`} loading="lazy" decoding="async" /></a>
+        <LaptopFrame>
+          {needsBackdrop && (
+            <img
+              class="gallery-image-backdrop"
+              src={displayShots[0].src}
+              width={first.w}
+              height={first.h}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <a
+            class="gallery-image-link"
+            href={first.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-open-start={ariaStart}
+            data-open-end={ariaEnd}
+            aria-label={`${ariaStart} ${title}: ${first.caption} ${ariaEnd}`}
+          >
+            <img
+              class="gallery-image"
+              src={displayShots[0].src}
+              width={first.w}
+              height={first.h}
+              alt={`${title}: ${first.caption}`}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </LaptopFrame>
       ) : (
         <div class="phone-device">
           <span class="phone-island" aria-hidden="true"></span>
-          <div class="phone-screen"><a class="gallery-image-link" href={first.src} target="_blank" rel="noopener noreferrer" data-open-start={ariaStart} data-open-end={ariaEnd} aria-label={`${ariaStart} ${title}: ${first.caption} ${ariaEnd}`}><img class="gallery-image" src={displayShots[0].src} alt={`${title}: ${first.caption}`} loading="lazy" decoding="async" /></a></div>
+          <div class="phone-screen">
+            <a
+              class="gallery-image-link"
+              href={first.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-open-start={ariaStart}
+              data-open-end={ariaEnd}
+              aria-label={`${ariaStart} ${title}: ${first.caption} ${ariaEnd}`}
+            >
+              <img
+                class="gallery-image"
+                src={displayShots[0].src}
+                width={first.w}
+                height={first.h}
+                alt={`${title}: ${first.caption}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </div>
         </div>
       )}
     </div>
@@ -40,10 +121,102 @@ const displayShots = shots.map((shot) => ({ ...shot, fullSrc: shot.src, src: dis
       <span class="gallery-caption" aria-live="polite">{first.caption}</span>
       <div class="gallery-actions">
         <span class="gallery-count" aria-live="polite">01 / {String(shots.length).padStart(2, '0')}</span>
-        <button type="button" class="gallery-prev" aria-label={`${controls.previousAria} ${title}`} disabled>{controls.previous}</button>
-        <button type="button" class="gallery-next" aria-label={`${controls.nextAria} ${title}`}>{controls.next}</button>
+        <button type="button" class="gallery-prev" aria-label={`${controls.previousAria} ${title}`} disabled>
+          {controls.previous}
+        </button>
+        <button type="button" class="gallery-next" aria-label={`${controls.nextAria} ${title}`}>
+          {controls.next}
+        </button>
       </div>
     </div>
     <script type="application/json" class="gallery-data" set:html={JSON.stringify(displayShots)} />
   </div>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const dataEl = gallery.querySelector('.gallery-data');
+    if (!dataEl?.textContent) return;
+    const shots = JSON.parse(dataEl.textContent) as { src: string; fullSrc: string; caption: string; w: number; h: number }[];
+    const image = gallery.querySelector<HTMLImageElement>('.gallery-image');
+    const backdrop = gallery.querySelector<HTMLImageElement>('.gallery-image-backdrop');
+    const fullLink = gallery.querySelector<HTMLAnchorElement>('.gallery-image-link');
+    const caption = gallery.querySelector('.gallery-caption');
+    const count = gallery.querySelector('.gallery-count');
+    const prev = gallery.querySelector<HTMLButtonElement>('.gallery-prev');
+    const next = gallery.querySelector<HTMLButtonElement>('.gallery-next');
+    let index = 0;
+
+    const preload = (idx: number) => {
+      if (shots[idx]) {
+        const img = new Image();
+        img.src = shots[idx].src;
+      }
+    };
+
+    const show = (newIndex: number) => {
+      if (newIndex < 0 || newIndex >= shots.length) return;
+      index = newIndex;
+      const shot = shots[index];
+      const title = gallery.dataset.galleryTitle || '';
+      gallery.dataset.galleryIndex = String(index);
+      if (image) {
+        image.classList.add('is-swapping');
+        image.src = shot.src;
+        image.width = shot.w;
+        image.height = shot.h;
+        image.alt = `${title}: ${shot.caption}`;
+        requestAnimationFrame(() => image.classList.remove('is-swapping'));
+      }
+      if (backdrop) {
+        backdrop.src = shot.src;
+        backdrop.width = shot.w;
+        backdrop.height = shot.h;
+      }
+      if (fullLink) {
+        fullLink.href = shot.fullSrc;
+        fullLink.setAttribute(
+          'aria-label',
+          `${fullLink.dataset.openStart || ''} ${title}: ${shot.caption} ${fullLink.dataset.openEnd || ''}`.trim()
+        );
+      }
+      if (caption) caption.textContent = shot.caption;
+      if (count) count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === shots.length - 1;
+      preload(index + 1);
+      preload(index - 1);
+    };
+
+    prev?.addEventListener('click', () => show(index - 1));
+    next?.addEventListener('click', () => show(index + 1));
+
+    gallery.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + 1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(index - 1);
+      }
+    });
+
+    let startX = 0;
+    let startY = 0;
+    gallery.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') {
+        startX = e.clientX;
+        startY = e.clientY;
+      }
+    }, { passive: true });
+    gallery.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'touch') return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) show(index + 1);
+        else show(index - 1);
+      }
+    }, { passive: true });
+  });
+</script>
