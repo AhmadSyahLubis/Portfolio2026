@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">WOKA</title>
+  <defs>
+    <g id="founder">
+      <circle cx="128" cy="39" r="19"/>
+      <path transform="translate(10.24 7.36) scale(.92)" d="M65 84C80 65 104 66 121 72Q132 77 143 72C161 65 178 70 191 84Q197 91 191 97Q185 104 178 98Q163 86 148 90Q139 92 131 100L110 122Q105 127 99 122Q94 116 99 110L107 100Q111 95 105 92Q90 86 78 98Q71 105 65 99Q58 92 65 84Z"/>
+    </g>
+  </defs>
+  <use href="#founder" fill="#ffad3e"/>
+  <use href="#founder" fill="#ff5077" transform="rotate(-120 128 128)"/>
+  <use href="#founder" fill="#7777ee" transform="rotate(120 128 128)"/>
+</svg>

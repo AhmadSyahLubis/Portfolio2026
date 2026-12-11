@@ -1,0 +1,174 @@
+---
+import { tembungFighters, tembungShowcase, tembungStages } from '../data/tembung.js';
+
+const { lang } = Astro.props as { lang: 'id' | 'en' };
+const t = tembungShowcase[lang];
+const art = '/assets/optimized/project/tembung-adventure';
+---
+
+<section class="tembung-section" aria-labelledby="tembung-features-title">
+  <h5 id="tembung-features-title">{t.featuresTitle}</h5>
+  <ul class="features" role="list">
+    {t.features.map((feature) => (
+      <li>
+        <h6>{feature.title}</h6>
+        <p>{feature.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="tembung-section" aria-labelledby="tembung-fighters-title">
+  <h5 id="tembung-fighters-title">{t.fightersTitle}</h5>
+  <ul class="fighters" role="list">
+    {tembungFighters.map((fighter) => (
+      <li>
+        <img class="fighter-art" src={`${art}/jagoan/${fighter.id}.webp`} alt="" width="200" height="200" loading="lazy" decoding="async" />
+        <div class="fighter-copy">
+          <span class="project-brief-label">{fighter.element[lang]}</span>
+          <h6>{fighter.name}</h6>
+          <p class="fighter-title">{fighter.title}</p>
+          <p>{fighter.style[lang]}</p>
+          <dl class="moves">
+            <div><dt>{t.skills}</dt><dd>{fighter.skills.join(' · ')}</dd></div>
+            <div><dt>Ultimate</dt><dd>{fighter.ultimate}</dd></div>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="tembung-section" aria-labelledby="tembung-stages-title">
+  <h5 id="tembung-stages-title">{t.stagesTitle}</h5>
+  <ol class="stages" role="list">
+    {tembungStages.map((stage, index) => (
+      <li>
+        <div class="arena-art">
+          <img class="arena-backdrop" src={`${art}/arena/${stage.id}.webp`} alt="" width="760" height="428" loading="lazy" decoding="async" />
+          <img class="boss-art" src={`${art}/bos/${stage.boss.id}.webp`} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="stage-copy">
+          <span class="project-brief-label">Stage {String(index + 1).padStart(2, '0')}</span>
+          <h6>{stage.name}</h6>
+          <p>{stage.setting[lang]}</p>
+          <p class="boss-name"><strong>{stage.boss.name}</strong> · {stage.boss.title} · {stage.boss.element[lang]}</p>
+          <p>{stage.tactic[lang]}</p>
+          <dl class="moves">
+            <div><dt>{t.skills}</dt><dd>{stage.boss.skills.join(' · ')}</dd></div>
+            <div><dt>Ultimate</dt><dd>{stage.boss.ultimate}</dd></div>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .tembung-section {
+    grid-column: 1 / -1;
+    min-width: 0;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(20px, 3vw, 28px);
+  }
+
+  .tembung-section h5 {
+    margin: 0 0 16px;
+    color: var(--ink);
+    font-size: var(--text-xl);
+    letter-spacing: -0.03em;
+  }
+
+  .tembung-section h6 {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.3;
+  }
+
+  p, dd {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .features, .fighters, .stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .features { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+  .features li { padding: 12px 14px; border-left: 2px solid var(--line-strong); }
+  .features p { margin-top: 5px; }
+
+  .fighters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 174px), 1fr)); }
+  .fighters li { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+
+  .fighter-art {
+    display: block;
+    width: 100%;
+    height: clamp(132px, 17vw, 190px);
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 12px;
+    background: var(--surface-subtle);
+  }
+
+  .fighter-copy { padding: 12px; }
+  .fighter-copy h6, .stage-copy h6 { font-size: var(--text-xl); margin-top: 4px; }
+  .fighter-title { font-weight: 700; margin: 3px 0 8px; }
+
+  .moves {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+  }
+
+  .moves dt { color: var(--ink); font-size: var(--text-xs); font-weight: 700; }
+  .moves dd { font-size: var(--text-xs); }
+
+  .stages { gap: 20px; }
+  .stages li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(14px, 3vw, 30px);
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stages li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .arena-art {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--surface-dark);
+  }
+
+  .arena-backdrop { display: block; width: 100%; height: auto; }
+  .boss-art {
+    position: absolute;
+    right: 4%;
+    bottom: 5%;
+    width: 40%;
+    height: 84%;
+    object-fit: contain;
+    object-position: bottom right;
+    filter: drop-shadow(0 3px 4px #121820a6);
+  }
+
+  .stage-copy h6 { margin-bottom: 5px; }
+  .boss-name { margin-top: 10px; margin-bottom: 3px; }
+  .boss-name strong { color: var(--ink); }
+
+  @media (max-width: 650px) {
+    .stages li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -13,7 +13,7 @@ type Props = {
   ariaEnd: string;
   controls: Controls;
   className?: string;
-  variant: 'web' | 'mobile';
+  variant: 'web' | 'mobile' | 'frameless';
   fitMode?: 'contain-backdrop' | 'cover-first-contain' | 'cover';
 };
 
@@ -48,7 +48,7 @@ const needsBackdrop = variant === 'web' && (fitMode === 'contain-backdrop' || fi
     <p>{hint}</p>
   </div>
   <div
-    class:list={['project-gallery-stage', variant === 'mobile' && 'project-gallery-stage--mobile']}
+    class:list={['project-gallery-stage', variant !== 'web' && `project-gallery-stage--${variant}`]}
     data-gallery
     data-gallery-title={title}
     data-gallery-index="0"
@@ -91,9 +91,9 @@ const needsBackdrop = variant === 'web' && (fitMode === 'contain-backdrop' || fi
           </a>
         </LaptopFrame>
       ) : (
-        <div class="phone-device">
-          <span class="phone-island" aria-hidden="true"></span>
-          <div class="phone-screen">
+        <div class={variant === 'mobile' ? 'phone-device' : 'frameless-preview'}>
+          {variant === 'mobile' && <span class="phone-island" aria-hidden="true"></span>}
+          <div class={variant === 'mobile' ? 'phone-screen' : undefined}>
             <a
               class="gallery-image-link"
               href={first.src}

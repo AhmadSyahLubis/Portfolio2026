@@ -2,11 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from './ProjectCard.astro';
 import ProjectGallery from './ProjectGallery.astro';
+import TembungDetails from './TembungDetails.astro';
 import {
   profile,
   organizations,
   projects,
   caseStudies,
+  tembungAdventure,
   zoomWebScreenshots,
   zoomMobileScreenshots,
   tourismScreenshots,
@@ -42,6 +44,12 @@ const tourismCaptions = t.caseStudyContent['sumut-cerdas-tourism'].captions;
 const localizedTourismScreenshots = tourismScreenshots.map((shot, idx) => ({
   ...shot,
   caption: tourismCaptions[idx] ?? shot.caption,
+}));
+
+const tembungContent = t.projects.tembung;
+const localizedTembungScreenshots = tembungAdventure.screenshots.map((shot, index) => ({
+  ...shot,
+  caption: tembungContent.captions[index],
 }));
 
 const meetingContent = t.caseStudyContent['virtual-meeting'];
@@ -321,6 +329,56 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
           </div>
         </article>
       </section>
+
+      <section class="project-group" id="woka" aria-labelledby="woka-title">
+        <div class="project-org">
+          <div class="project-org-logo project-org-logo--woka">
+            <img
+              src={displayLogo(organizations.woka.logo)}
+              alt=""
+              width={organizations.woka.logoWidth}
+              height={organizations.woka.logoHeight}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="project-org-identity">
+            <span>{t.projects.wokaOverline}</span>
+            <h3 id="woka-title">{organizations.woka.name} <small>{organizations.woka.unit}</small></h3>
+          </div>
+          <p>{t.projects.wokaSummary}</p>
+        </div>
+
+        <article class="project-brief" id={`project-${tembungAdventure.slug}`}>
+          <div class="project-brief-main">
+            <span class="project-brief-label"><span class="mono-idx">{tembungAdventure.number}</span> · {tembungContent.label}</span>
+            <h4>{tembungAdventure.title}</h4>
+            <p>{tembungContent.intro}</p>
+            <div class="tembung-project-links">
+              <a class="text-link" href={tembungAdventure.url} target="_blank" rel="noopener noreferrer">{tembungContent.play}</a>
+              <a class="text-link" href={tembungAdventure.repository} target="_blank" rel="noopener noreferrer">{tembungContent.repository}</a>
+            </div>
+            <ul class="tags" aria-label={t.projectCard.technologies}>
+              {tembungAdventure.stack.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </div>
+          <div class="project-brief-detail">
+            <span>{tembungContent.scope}</span>
+            {tembungContent.details.map((detail) => <p>{detail}</p>)}
+          </div>
+          <ProjectGallery
+            label={t.projects.galleryLabel}
+            title={tembungContent.galleryTitle}
+            hint={t.projects.galleryHint}
+            shots={localizedTembungScreenshots}
+            ariaStart={t.projects.galleryOpenStart}
+            ariaEnd={t.projects.galleryOpenEnd}
+            controls={t.projectCard}
+            variant="frameless"
+          />
+          <TembungDetails lang={lang} />
+        </article>
+      </section>
     </div>
   </section>
 
@@ -338,7 +396,7 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
             <div>
               <div class="timeline-role">
                 {job.logo && (
-                  <span class:list={['timeline-logo', job.logoVariant === 'wide' && 'timeline-logo--wide']}>
+                  <span class="timeline-logo">
                     <img
                       src={displayLogo(job.logo)}
                       alt=""

@@ -10,9 +10,9 @@ export const profile = {
   cvEn: '/assets/Ahmad_Syah_Lubis_CV_EN.pdf',
 };
 
-export const displayImage = (path) => path.replace('/assets/', '/assets/optimized/').replace(/\.png$/, '.webp');
+export const displayImage = (path) => path.replace('/assets/', '/assets/optimized/').replace(/\.(png|jpg)$/, '.webp');
 
-export const displayLogo = (path) => path.replace('/assets/logos/', '/assets/optimized/logos/').replace(/\.png$/, '.webp');
+export const displayLogo = (path) => path.replace(/^\/assets\/logos\/(.+)\.png$/, '/assets/optimized/logos/$1.webp');
 
 export const organizations = {
   palmco: {
@@ -32,6 +32,13 @@ export const organizations = {
     logoWidth: 240,
     logoHeight: 300,
     logoVariant: 'diskominfo',
+  },
+  woka: {
+    name: 'WOKA',
+    unit: 'Work Assistant',
+    logo: '/assets/logos/woka-mark.svg',
+    logoWidth: 256,
+    logoHeight: 256,
   },
 };
 
@@ -109,6 +116,24 @@ export const tourismScreenshots = [
   { src: '/assets/project/sumut-cerdas/events.png', caption: 'Kalender kegiatan Sumut', w: 1400, h: 1758 },
 ];
 
+export const tembungAdventure = {
+  number: '06',
+  slug: 'tembung-adventure',
+  orgId: 'woka',
+  title: 'Tembung Adventure',
+  url: 'https://tembungadventure.vercel.app/',
+  repository: 'https://github.com/AhmadSyahLubis/Tembung-Adventure',
+  stack: ['Next.js', 'TypeScript', 'Phaser 3', 'Web Audio API', 'Vercel'],
+  screenshots: [
+    { src: '/assets/project/tembung-adventure/01-laptop.jpg', w: 1280, h: 720 },
+    { src: '/assets/project/tembung-adventure/02-mobile-web.jpg', w: 843, h: 390 },
+    { src: '/assets/project/tembung-adventure/03-lobby.jpg', w: 1280, h: 720 },
+    { src: '/assets/project/tembung-adventure/04-pilih-jagoan.jpg', w: 1265, h: 712 },
+    { src: '/assets/project/tembung-adventure/05-peta-cerita.jpg', w: 1265, h: 712 },
+    { src: '/assets/project/tembung-adventure/06-dialog-bos.jpg', w: 1400, h: 788 },
+  ],
+};
+
 export const caseStudies = [
   {
     number: '01',
@@ -169,6 +194,7 @@ export const caseStudies = [
     fitMode: 'none',
     screenshots: [],
   },
+  tembungAdventure,
 ];
 
 export const experience = [
@@ -185,10 +211,9 @@ export const experience = [
     period: 'Feb 2025 - Sekarang',
     role: 'Full Stack Web Developer',
     company: 'WOKA (Work Assistant) · Freelance',
-    logo: '/assets/logos/woka.png',
-    logoWidth: 300,
-    logoHeight: 68,
-    logoVariant: 'wide',
+    logo: organizations.woka.logo,
+    logoWidth: organizations.woka.logoWidth,
+    logoHeight: organizations.woka.logoHeight,
     description: 'Berkolaborasi dari analisis kebutuhan dan perancangan sistem hingga implementasi, deployment, perbaikan, dan pemeliharaan aplikasi web untuk klien.',
   },
   {

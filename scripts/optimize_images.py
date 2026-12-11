@@ -9,6 +9,7 @@ OUTPUT = ROOT / "optimized"
 sources = []
 sources.extend((ROOT / "sertif").glob("*.png"))
 sources.extend((ROOT / "project").rglob("*.png"))
+sources.extend((ROOT / "project").rglob("*.jpg"))
 
 for source in sources:
     relative = source.relative_to(ROOT).with_suffix(".webp")
