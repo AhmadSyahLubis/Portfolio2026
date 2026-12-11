@@ -68,8 +68,60 @@ export const tembungStages = [
   },
 ];
 
+export const tembungImplementation = [
+  {
+    source: 'src/game/Arena.ts',
+    title: { id: 'React dan Phaser', en: 'React and Phaser' },
+    text: {
+      id: 'React mengatur lobi, menu, dialog, dan HUD. Phaser menggambar arena, sprite, dan efek serangan. Arena mengirim salinan state ke React setiap enam langkah simulasi, atau segera saat pemain menekan pukul atau tendang dan saat ada kejadian seperti kena pukul.',
+      en: 'React handles the lobby, menus, dialogue, and HUD. Phaser draws the arena, sprites, and attack effects. The arena sends a state snapshot to React every six simulation steps, with immediate updates for punch and kick inputs and events such as a hit.',
+    },
+  },
+  {
+    source: 'src/game/brawl.ts',
+    title: { id: 'Simulasi dengan langkah waktu tetap', en: 'Fixed-timestep combat simulation' },
+    text: {
+      id: 'Simulasi TypeScript berjalan dengan langkah tetap 1/60 detik. Setiap langkah memperbarui posisi, HP, cooldown, dan meter ultimate. Saat pukulan mencapai frame benturan, simulasi memeriksa arah hadap dan jarak lawan untuk menentukan siapa yang kena.',
+      en: 'The TypeScript simulation advances in fixed 1/60-second steps. Each step updates position, health, cooldowns, and the ultimate meter. When a strike reaches its impact frame, the simulation checks facing and distance to determine which enemies it hits.',
+    },
+  },
+  {
+    source: 'src/game/meleeCombo.test.ts',
+    title: { id: 'Antrean input dan timing kombo', en: 'Buffered inputs and combo timing' },
+    text: {
+      id: 'Input keyboard, gamepad, dan layar sentuh diterjemahkan ke perintah yang sama. Antrean menyimpan pukulan atau tendangan yang ditekan saat animasi masih berjalan. Urutan seperti J–J–K memicu serangan penutup jika masuk dalam jendela kombo. Tes Vitest memeriksa urutan input cepat dan kombo yang kedaluwarsa.',
+      en: 'Keyboard, gamepad, and touch inputs map to the same commands. A queue retains punches and kicks entered during the current animation. A sequence such as J–J–K triggers a finisher within the combo window. Vitest covers rapid input sequences and combo expiry.',
+    },
+  },
+  {
+    source: 'src/game/abilities.ts',
+    title: { id: 'Jurus bos dan pergantian gelombang', en: 'Boss abilities and wave transitions' },
+    text: {
+      id: 'Konfigurasi jurus bos menetapkan waktu ancang-ancang, bentuk area, jangkauan, dan efek seperti dorongan atau pengurangan meter. Setelah gelombang anak buah selesai, simulasi beralih ke fase dialog. Gelombang berikutnya mulai saat pemain menutup dialog.',
+      en: 'Boss ability definitions specify windup, area shape, reach, and effects such as knockback or meter drain. The simulation enters a dialogue phase after each minion wave. Closing the dialogue starts the next wave.',
+    },
+  },
+  {
+    source: 'src/game/audio.ts',
+    title: { id: 'Musik dan efek suara', en: 'Music and sound effects' },
+    text: {
+      id: 'Web Audio API menjadwalkan nada musik arena. Efek jurus dibentuk dari osilator dan noise berfilter, dengan profil yang berbeda untuk tiap elemen. Lagu lobi dimuat sebagai MP3 dan diputar setelah interaksi pengguna.',
+      en: 'The Web Audio API schedules notes for arena music. Ability sounds use oscillators and filtered noise with a distinct profile for each element. The lobby song loads as an MP3 and starts after user interaction.',
+    },
+  },
+  {
+    source: 'next.config.ts',
+    title: { id: 'Progres lokal dan deploy statis', en: 'Local progress and static deployment' },
+    text: {
+      id: 'Browser menyimpan stage yang terbuka per jagoan, tingkat kesulitan, dan preferensi suara di localStorage. Build Next.js menghasilkan file statis di folder out untuk disajikan lewat Vercel.',
+      en: 'The browser saves unlocked stages per fighter, difficulty, and sound preferences in localStorage. The Next.js build exports static files to the out directory for hosting on Vercel.',
+    },
+  },
+];
+
 export const tembungShowcase = {
   id: {
+    implementationTitle: 'Implementasi teknis',
     featuresTitle: 'Cara bermain dan fitur',
     fightersTitle: 'Lima jagoan yang bisa dipilih',
     stagesTitle: 'Lima stage dan bosnya',
@@ -84,6 +136,7 @@ export const tembungShowcase = {
     ],
   },
   en: {
+    implementationTitle: 'Technical implementation',
     featuresTitle: 'How the game plays',
     fightersTitle: 'Five playable fighters',
     stagesTitle: 'Five stages and their bosses',

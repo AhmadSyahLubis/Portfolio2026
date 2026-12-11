@@ -1,10 +1,25 @@
 ---
-import { tembungFighters, tembungShowcase, tembungStages } from '../data/tembung.js';
+import { tembungFighters, tembungImplementation, tembungShowcase, tembungStages } from '../data/tembung.js';
 
-const { lang } = Astro.props as { lang: 'id' | 'en' };
+const { lang, repository } = Astro.props as { lang: 'id' | 'en'; repository: string };
 const t = tembungShowcase[lang];
 const art = '/assets/optimized/project/tembung-adventure';
 ---
+
+<section class="tembung-section" aria-labelledby="tembung-implementation-title">
+  <h5 id="tembung-implementation-title">{t.implementationTitle}</h5>
+  <ul class="features implementation" role="list">
+    {tembungImplementation.map((item) => (
+      <li>
+        <h6>{item.title[lang]}</h6>
+        <p>{item.text[lang]}</p>
+        <a class="text-link source-link" href={`${repository}/blob/main/${item.source}`} target="_blank" rel="noopener noreferrer">
+          {item.source.split('/').at(-1)}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
 
 <section class="tembung-section" aria-labelledby="tembung-features-title">
   <h5 id="tembung-features-title">{t.featuresTitle}</h5>
@@ -104,6 +119,10 @@ const art = '/assets/optimized/project/tembung-adventure';
   .features { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
   .features li { padding: 12px 14px; border-left: 2px solid var(--line-strong); }
   .features p { margin-top: 5px; }
+  .implementation { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); }
+  .implementation li { display: flex; flex-direction: column; }
+  .source-link { align-self: flex-start; margin-top: auto; padding-inline: 0; }
+  #tembung-implementation-title { scroll-margin-top: 108px; }
 
   .fighters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 174px), 1fr)); }
   .fighters li { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
