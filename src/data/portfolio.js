@@ -50,8 +50,7 @@ export const projects = [
     category: 'Meeting operations platform',
     summary: 'Sistem terpusat untuk membuat, menjadwalkan, memantau, dan mencari rekaman meeting dari beberapa akun Zoom.',
     impact: 'Alur pembuatan meeting turun dari 3–4 menit menjadi kurang dari 1 menit.',
-    contribution: 'Membangun pemeriksaan ketersediaan lintas akun, jadwal terpusat, recurring meeting, dan dashboard cloud recording.',
-    stack: ['Laravel 11', 'Livewire 4', 'Alpine.js', 'Tailwind CSS', 'MySQL'],
+    stack: ['Laravel 11', 'Go', 'Redis', 'Livewire 4', 'Alpine.js', 'Tailwind CSS', 'MySQL', 'Flutter'],
     url: 'https://ptpn3.co.id/zoom-monitor',
     screenshots: [
       { src: '/assets/project/zoom-monitor/login page.png', caption: 'Halaman login', w: 1400, h: 678 },
@@ -68,7 +67,6 @@ export const projects = [
     category: 'Internal business portal',
     summary: 'Portal satu pintu untuk akses aplikasi internal, memo dinas, dan administrasi pengguna di lingkungan perusahaan.',
     impact: 'Membuat akses ke aplikasi kerja lebih terpusat bagi Regional Management.',
-    contribution: 'Mengembangkan dashboard, pengelolaan memo dan aplikasi, serta otorisasi untuk admin dan pengguna.',
     stack: ['Laravel', 'Alpine.js', 'Tailwind CSS', 'PostgreSQL'],
     url: 'https://ptpn3.co.id/smart-book',
     screenshots: [
@@ -108,30 +106,51 @@ export const zoomMobileScreenshots = [
   { src: '/assets/project/zoom-monitor-diskominfo/mobile/10-history.png', caption: 'Riwayat rapat', w: 780, h: 1688 },
 ];
 
-export const tourismScreenshots = [
-  { src: '/assets/project/sumut-cerdas/home-culture.png', caption: 'Beranda Sumut Cerdas', w: 780, h: 380 },
-  { src: '/assets/project/sumut-cerdas/destinations.png', caption: 'Daftar destinasi wisata', w: 1400, h: 2163 },
-  { src: '/assets/project/sumut-cerdas/destination-bawomataluo.png', caption: 'Detail Desa Bawomataluo', w: 1378, h: 2400 },
-  { src: '/assets/project/sumut-cerdas/heritage-maimun.png', caption: 'Detail Istana Maimun', w: 1065, h: 2400 },
-  { src: '/assets/project/sumut-cerdas/events.png', caption: 'Kalender kegiatan Sumut', w: 1400, h: 1758 },
+const tourismCapture = (file, w, h) => ({
+  src: `/assets/project/sumut-cerdas/web/chrome/${file}.webp`,
+  w,
+  h,
+});
+
+export const tourismModules = /** @type {const} */ ([
+  { id: 'destinations', ...tourismCapture('destinations', 1248, 595) },
+  { id: 'heritage', ...tourismCapture('heritage', 1248, 595) },
+  { id: 'events', ...tourismCapture('events', 1248, 595) },
+]);
+
+export const tourismWebScreenshots = /** @type {const} */ ([
+  ['destination-list', 1252, 637, 'Kategori dan daftar Destinasi Wisata', 'Destination categories and listings'],
+  ['destination-detail', 1248, 595, 'Detail destinasi Desa Tomok', 'Tomok Village destination details'],
+  ['heritage-detail', 1248, 595, 'Detail Cagar Budaya Istana Maimun', 'Maimun Palace heritage details'],
+  ['event-calendar', 1252, 631, 'Kalender bulanan dan filter kegiatan', 'Monthly calendar and event filters'],
+  ['event-detail', 1248, 595, 'Detail acara PowerBoat F1 Danau Toba', 'Lake Toba F1 PowerBoat event details'],
+  ['nearby', 797, 594, 'Jelajahi Terdekat dan jarak rekomendasi', 'Nearby recommendations and distances'],
+  ['nearby-map', 1226, 652, 'Peta tempat di sekitar Danau Toba', 'Map of nearby places around Lake Toba'],
+  ['hotel', 1152, 593, 'Akomodasi Marianna Resort', 'Marianna Resort accommodation'],
+  ['restaurant', 1152, 593, 'Kuliner Damar Toba', 'Damar Toba dining'],
+  ['transport', 1152, 593, 'Transportasi di Dermaga Tomok', 'Transport at Tomok Pier'],
+  ['saved', 1252, 439, 'Item tersimpan lintas kategori', 'Saved items across categories'],
+]).map(([file, w, h, caption, captionEn]) => ({
+  ...tourismCapture(file, w, h),
+  caption,
+  captionEn,
+}));
+
+export const tourismCMSScreenshots = [
+  { src: '/assets/project/sumut-cerdas/cms/destination-catalog.png', caption: 'Katalog admin dengan kategori, lokasi, jam buka, dan harga tiket', w: 1874, h: 663 },
+  { src: '/assets/project/sumut-cerdas/cms/heritage-catalog.png', caption: 'Pengelolaan katalog cagar budaya', w: 1845, h: 679 },
+  { src: '/assets/project/sumut-cerdas/cms/event-catalog.png', caption: 'Pengelolaan kalender event', w: 1845, h: 645 },
+  { src: '/assets/project/sumut-cerdas/cms/banner-management.png', caption: 'Pengelolaan banner, urutan slider, dan status tayang', w: 1874, h: 680 },
 ];
 
 export const tembungAdventure = {
-  number: '06',
+  number: '05',
   slug: 'tembung-adventure',
   orgId: 'woka',
   title: 'Tembung Adventure',
   url: 'https://tembungadventure.vercel.app/',
   repository: 'https://github.com/AhmadSyahLubis/Tembung-Adventure',
-  stack: ['Next.js', 'TypeScript', 'Phaser 3', 'Web Audio API', 'Vercel'],
-  screenshots: [
-    { src: '/assets/project/tembung-adventure/01-laptop.jpg', w: 1280, h: 720 },
-    { src: '/assets/project/tembung-adventure/02-mobile-web.jpg', w: 843, h: 390 },
-    { src: '/assets/project/tembung-adventure/03-lobby.jpg', w: 1280, h: 720 },
-    { src: '/assets/project/tembung-adventure/04-pilih-jagoan.jpg', w: 1265, h: 712 },
-    { src: '/assets/project/tembung-adventure/05-peta-cerita.jpg', w: 1265, h: 712 },
-    { src: '/assets/project/tembung-adventure/06-dialog-bos.jpg', w: 1400, h: 788 },
-  ],
+  stack: ['Next.js', 'TypeScript', 'Phaser 3', 'Flutter', 'Flame', 'Vercel'],
 };
 
 export const caseStudies = [
@@ -165,11 +184,11 @@ export const caseStudies = [
     orgId: 'diskominfo',
     title: 'Service Pariwisata untuk SUMUT Cerdas',
     period: 'Jul 2026 - Sekarang',
-    url: 'https://sumutcerdas.web.id/',
-    stack: ['Laravel', 'Redis Geospatial', 'MySQL / PostgreSQL', 'JWT', 'SSO'],
+    url: 'https://sumutcerdas.web.id/dashboard/pariwisata',
+    stack: ['Laravel', 'Redis Geospatial', 'JWT', 'SSO', 'MinIO'],
     mediaType: 'web',
-    fitMode: 'cover-first-contain',
-    screenshots: tourismScreenshots,
+    fitMode: 'none',
+    screenshots: tourismWebScreenshots,
   },
   {
     number: '04',
@@ -183,17 +202,6 @@ export const caseStudies = [
     webScreenshots: zoomWebScreenshots,
     mobileScreenshots: zoomMobileScreenshots,
   },
-  {
-    number: '05',
-    slug: 'kpid-attendance-api',
-    orgId: 'diskominfo',
-    title: 'API Absensi KPID/KI Sumatera Utara',
-    period: 'Jul 2026 - Sekarang',
-    stack: ['Express 5', 'TypeScript', 'PostgreSQL', 'PostGIS', 'Redis', 'ONNX'],
-    mediaType: 'architecture',
-    fitMode: 'none',
-    screenshots: [],
-  },
   tembungAdventure,
 ];
 
@@ -205,7 +213,7 @@ export const experience = [
     logo: '/assets/logos/pemprov-sumut.png',
     logoWidth: 240,
     logoHeight: 300,
-    description: 'Mengembangkan Service Pariwisata SUMUT Cerdas, komponen web, mobile, dan API sistem rapat daring, serta backend absensi KPID/KI dengan validasi lokasi dan verifikasi wajah.',
+    description: 'Mengembangkan Service Pariwisata SUMUT Cerdas serta antarmuka web, aplikasi mobile, dan API untuk sistem rapat daring pemerintah provinsi.',
   },
   {
     period: 'Feb 2025 - Sekarang',

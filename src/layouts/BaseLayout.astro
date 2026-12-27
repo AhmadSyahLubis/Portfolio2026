@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { profile, caseStudies } from '../data/portfolio.js';
+import { profile } from '../data/portfolio.js';
 import { copy } from '../data/i18n.js';
 
 type Props = {
@@ -142,8 +142,6 @@ const structuredData = {
             <span class="brand-mark">AS<span>.</span></span>
             <span class="brand-name">Ahmad Syah<br />Lubis</span>
           </a>
-          <p class="footer-tagline">{t.footer.tagline}</p>
-          <p class="footer-status"><span class="status-dot" aria-hidden="true"></span>{t.footer.status}</p>
         </div>
 
         <div class="footer-col">
@@ -151,19 +149,6 @@ const structuredData = {
           <ul class="footer-list">
             {navTargets.map((target, index) => (
               <li><a href={isHome ? `#${target}` : `${homeHref}#${target}`}>{t.nav[index]}</a></li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <span class="footer-col-title">{t.footer.caseStudiesTitle}</span>
-          <ul class="footer-list">
-            {caseStudies.map((study) => (
-              <li>
-                <a href={isHome ? `#project-${study.slug}` : `${homeHref}#project-${study.slug}`}>
-                  <span class="mono-idx">{study.number}</span> {study.title}
-                </a>
-              </li>
             ))}
           </ul>
         </div>

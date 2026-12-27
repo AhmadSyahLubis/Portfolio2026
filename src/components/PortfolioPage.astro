@@ -7,11 +7,12 @@ import {
   profile,
   organizations,
   projects,
-  caseStudies,
   tembungAdventure,
   zoomWebScreenshots,
   zoomMobileScreenshots,
-  tourismScreenshots,
+  tourismModules,
+  tourismWebScreenshots,
+  tourismCMSScreenshots,
   experience,
   skillGroups,
   certifications,
@@ -19,11 +20,11 @@ import {
   displayLogo,
 } from '../data/portfolio.js';
 import { copy } from '../data/i18n.js';
+import { tembungSeasons } from '../data/tembung.js';
+import { tourismMobileScreenshots } from '../data/tourism-mobile.js';
 
 const { lang } = Astro.props as { lang: 'id' | 'en' };
 const t = copy[lang];
-const cvUrl = lang === 'en' ? profile.cvEn : profile.cv;
-const cvFilename = lang === 'en' ? 'Ahmad_Syah_Lubis_CV_EN.pdf' : 'Ahmad_Syah_Lubis_CV.pdf';
 
 const localizedProjects = projects.map((project) => {
   const c = t.caseStudyContent[project.slug as 'zoom-monitor' | 'smart-book'];
@@ -32,7 +33,7 @@ const localizedProjects = projects.map((project) => {
     category: c.category,
     summary: c.summary,
     impact: c.impact,
-    contribution: c.contribution,
+    workstreams: c.workstreams,
     screenshots: project.screenshots.map((shot, idx) => ({
       ...shot,
       caption: c.captions[idx] ?? shot.caption,
@@ -40,17 +41,12 @@ const localizedProjects = projects.map((project) => {
   };
 });
 
-const tourismCaptions = t.caseStudyContent['sumut-cerdas-tourism'].captions;
-const localizedTourismScreenshots = tourismScreenshots.map((shot, idx) => ({
-  ...shot,
-  caption: tourismCaptions[idx] ?? shot.caption,
-}));
+const tourismContent = t.caseStudyContent['sumut-cerdas-tourism'];
+const localizedTourismWeb = tourismWebScreenshots.map((shot) => ({ ...shot, caption: lang === 'en' ? shot.captionEn : shot.caption }));
+const localizedTourismMobile = tourismMobileScreenshots.map((shot) => ({ ...shot, caption: shot.caption[lang] }));
+const localizedTourismCMS = tourismCMSScreenshots.map((shot, idx) => ({ ...shot, caption: tourismContent.cmsCaptions[idx] }));
 
 const tembungContent = t.projects.tembung;
-const localizedTembungScreenshots = tembungAdventure.screenshots.map((shot, index) => ({
-  ...shot,
-  caption: tembungContent.captions[index],
-}));
 
 const meetingContent = t.caseStudyContent['virtual-meeting'];
 const localizedZoomWebScreenshots = zoomWebScreenshots.map((shot, idx) => ({
@@ -100,7 +96,15 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">{t.hero.projects}</a>
           <a class="button button-secondary" href={`mailto:${profile.email}`}>{t.hero.contact}</a>
-          <a class="hero-cv-link" href={cvUrl} download={cvFilename}>{t.hero.cv}</a>
+        </div>
+        <div class="hero-cv" role="group" aria-labelledby="hero-cv-label">
+          <span id="hero-cv-label">{t.hero.cv}</span>
+          <a class="hero-cv-link" href={profile.cv} hreflang="id" download aria-label={`${t.hero.cv}, Indonesia`}>
+            <span lang="id">Indonesia</span>
+          </a>
+          <a class="hero-cv-link" href={profile.cvEn} hreflang="en" download aria-label={`${t.hero.cv}, English`}>
+            <span lang="en">English</span>
+          </a>
         </div>
         <div class="hero-proof">
           <span><span class="mono-idx">01</span> <small>Backend & API</small></span>
@@ -160,15 +164,6 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
         <p>{t.projects.intro}</p>
       </div>
 
-      <nav class="project-jump-nav" aria-label={t.deck.ledgerAria}>
-        {caseStudies.map((study) => (
-          <a class="project-jump-link" href={`#project-${study.slug}`}>
-            <span class="mono-idx">{study.number}</span>
-            <span>{study.title}</span>
-          </a>
-        ))}
-      </nav>
-
       <section class="project-group" aria-labelledby="palmco-title">
         <div class="project-org">
           <div class="project-org-logo project-org-logo--palmco">
@@ -216,9 +211,12 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
             <span class="project-brief-label"><span class="mono-idx">03</span> · {t.projects.tourismLabel}</span>
             <h4>{t.projects.tourismTitle}</h4>
             <p>{t.projects.tourismIntro}</p>
+            <ul class="tags" aria-label={t.projectCard.technologies}>
+              {['Laravel', 'Redis Geospatial', 'JWT', 'SSO', 'MinIO'].map((tag) => <li>{tag}</li>)}
+            </ul>
             <a
               class="text-link project-brief-link"
-              href="https://sumutcerdas.web.id/"
+              href="https://sumutcerdas.web.id/dashboard/pariwisata"
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.projects.tourismSiteAria}
@@ -230,17 +228,68 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
             <span>{t.projects.tourismScope}</span>
             {t.projects.tourismDetails.map((detail) => <p>{detail}</p>)}
           </div>
+          <div class="project-workstreams">
+            {t.projects.tourismClients.map(({ label, description }) => (
+              <div>
+                <span class="project-brief-label">{label}</span>
+                <p>{description}</p>
+              </div>
+            ))}
+          </div>
+          <div class="tourism-module-grid">
+            {tourismModules.map(({ id, src, w, h }) => {
+              const module = t.projects.tourismModules[id];
+
+              return (
+                <figure class="tourism-module">
+                  <a
+                    href={src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.projects.galleryOpenStart} ${module.title} ${t.projects.galleryOpenEnd}`}
+                  >
+                    <img src={displayImage(src)} width={w} height={h} alt="" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>
+                    <h5>{module.title}</h5>
+                    <p>{module.description}</p>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+          <div class="dual-gallery-grid">
+            <ProjectGallery
+              label={t.projects.tourismWebLabel}
+              title={t.projects.tourismWebTitle}
+              hint={t.projects.tourismWebHint}
+              shots={localizedTourismWeb}
+              ariaStart={t.projects.galleryOpenStart}
+              ariaEnd={t.projects.galleryOpenEnd}
+              controls={t.projectCard}
+              variant="frameless"
+            />
+            <ProjectGallery
+              label={t.projects.tourismMobileLabel}
+              title={t.projects.tourismMobileTitle}
+              hint={t.projects.tourismMobileHint}
+              shots={localizedTourismMobile}
+              ariaStart={t.projects.galleryOpenStart}
+              ariaEnd={t.projects.galleryOpenEnd}
+              controls={t.projectCard}
+              className="tourism-mobile-gallery"
+              variant="android"
+            />
+          </div>
           <ProjectGallery
-            label={t.projects.galleryLabel}
-            title={t.projects.galleryTitle}
-            hint={t.projects.galleryHint}
-            shots={localizedTourismScreenshots}
+            label={t.projects.tourismCMSLabel}
+            title={t.projects.tourismCMSTitle}
+            hint={t.projects.tourismCMSHint}
+            shots={localizedTourismCMS}
             ariaStart={t.projects.galleryOpenStart}
             ariaEnd={t.projects.galleryOpenEnd}
             controls={t.projectCard}
-            className="sumut-gallery"
-            variant="web"
-            fitMode="cover-first-contain"
+            variant="frameless"
           />
         </article>
 
@@ -259,7 +308,7 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
             <span>{t.projects.zoomBackendLabel}</span>
             {t.projects.zoomBackendDetails.map((detail) => <p>{detail}</p>)}
           </div>
-          <div class="zoom-workstreams">
+          <div class="project-workstreams">
             <div>
               <span class="project-brief-label">{t.projects.zoomWebLabel}</span>
               <p>{t.projects.zoomWebDescription}</p>
@@ -295,39 +344,6 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
           </div>
         </article>
 
-        <article class="project-brief attendance-brief" id="project-kpid-attendance-api">
-          <div class="project-brief-main">
-            <span class="project-brief-label"><span class="mono-idx">05</span> · {t.projects.attendanceLabel}</span>
-            <h4>{t.projects.attendanceTitle}</h4>
-            <p>{t.projects.attendanceIntro}</p>
-            <ul class="tags" aria-label={t.projectCard.technologies}>
-              {['Express 5', 'TypeScript', 'PostgreSQL', 'PostGIS', 'Redis', 'ONNX'].map((tag) => (
-                <li>{tag}</li>
-              ))}
-            </ul>
-          </div>
-          <div class="project-brief-detail">
-            <span>{t.projects.attendanceScope}</span>
-            {t.projects.attendanceDetails.map((detail) => <p>{detail}</p>)}
-          </div>
-          <div class="arch-stage arch-stage--brief">
-            <div class="arch-stage-top">
-              <span class="arch-stage-kicker">{t.deck.architectureLabel}</span>
-              <span class="arch-stage-status">{t.deck.architectureBadge}</span>
-            </div>
-            <h5 class="arch-stage-heading">{t.deck.architectureTitle}</h5>
-            <div class="arch-stages-grid">
-              {t.deck.architectureStages.map((stage) => (
-                <div class="arch-node">
-                  <span class="arch-node-code">{stage.code}</span>
-                  <strong>{stage.title}</strong>
-                  <p>{stage.detail}</p>
-                </div>
-              ))}
-            </div>
-            <p class="arch-stage-note">{t.deck.architectureNote}</p>
-          </div>
-        </article>
       </section>
 
       <section class="project-group" id="woka" aria-labelledby="woka-title">
@@ -363,19 +379,28 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
             </ul>
           </div>
           <div class="project-brief-detail">
-            <span>{tembungContent.scope}</span>
-            {tembungContent.details.map((detail) => <p>{detail}</p>)}
+            <span>{tembungContent.web.label}</span>
+            <p>{tembungContent.web.description}</p>
+            <span>{tembungContent.mobile.label}</span>
+            <p>{tembungContent.mobile.description}</p>
           </div>
-          <ProjectGallery
-            label={t.projects.galleryLabel}
-            title={tembungContent.galleryTitle}
-            hint={t.projects.galleryHint}
-            shots={localizedTembungScreenshots}
-            ariaStart={t.projects.galleryOpenStart}
-            ariaEnd={t.projects.galleryOpenEnd}
-            controls={t.projectCard}
-            variant="frameless"
-          />
+          <div class="dual-gallery-grid tembung-seasons">
+            {tembungSeasons.map((season) => {
+              const intro = tembungContent.seasons[season.id];
+              return (
+                <ProjectGallery
+                  label={intro.label}
+                  title={intro.title}
+                  hint={intro.description}
+                  shots={season.shots}
+                  ariaStart={t.projects.galleryOpenStart}
+                  ariaEnd={t.projects.galleryOpenEnd}
+                  controls={t.projectCard}
+                  variant="frameless"
+                />
+              );
+            })}
+          </div>
           <TembungDetails lang={lang} repository={tembungAdventure.repository} />
         </article>
       </section>

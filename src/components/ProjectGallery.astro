@@ -2,7 +2,7 @@
 import { displayImage } from '../data/portfolio.js';
 import LaptopFrame from './LaptopFrame.astro';
 
-type Shot = { src: string; caption: string; w: number; h: number };
+type Shot = { src: string; previewSrc?: string; caption: string; w: number; h: number };
 type Controls = { previous: string; next: string; previousAria: string; nextAria: string };
 type Props = {
   label: string;
@@ -13,7 +13,7 @@ type Props = {
   ariaEnd: string;
   controls: Controls;
   className?: string;
-  variant: 'web' | 'mobile' | 'frameless';
+  variant: 'web' | 'mobile' | 'android' | 'frameless';
   fitMode?: 'contain-backdrop' | 'cover-first-contain' | 'cover';
 };
 
@@ -31,10 +31,11 @@ const {
 } = Astro.props;
 
 const first = shots[0];
+const isPhone = variant === 'mobile' || variant === 'android';
 const displayShots = shots.map((shot) => ({
   ...shot,
   fullSrc: shot.src,
-  src: displayImage(shot.src),
+  src: shot.previewSrc ?? displayImage(shot.src),
 }));
 const needsBackdrop = variant === 'web' && (fitMode === 'contain-backdrop' || fitMode === 'cover-first-contain');
 ---
@@ -48,7 +49,11 @@ const needsBackdrop = variant === 'web' && (fitMode === 'contain-backdrop' || fi
     <p>{hint}</p>
   </div>
   <div
-    class:list={['project-gallery-stage', variant !== 'web' && `project-gallery-stage--${variant}`]}
+    class:list={[
+      'project-gallery-stage',
+      isPhone && 'project-gallery-stage--mobile',
+      variant === 'frameless' && 'project-gallery-stage--frameless',
+    ]}
     data-gallery
     data-gallery-title={title}
     data-gallery-index="0"
@@ -91,9 +96,9 @@ const needsBackdrop = variant === 'web' && (fitMode === 'contain-backdrop' || fi
           </a>
         </LaptopFrame>
       ) : (
-        <div class={variant === 'mobile' ? 'phone-device' : 'frameless-preview'}>
+        <div class:list={[isPhone ? 'phone-device' : 'frameless-preview', variant === 'android' && 'phone-device--android']}>
           {variant === 'mobile' && <span class="phone-island" aria-hidden="true"></span>}
-          <div class={variant === 'mobile' ? 'phone-screen' : undefined}>
+          <div class={isPhone ? 'phone-screen' : undefined}>
             <a
               class="gallery-image-link"
               href={first.src}

@@ -10,7 +10,7 @@ type Project = {
   category: string;
   summary: string;
   impact: string;
-  contribution: string;
+  workstreams: { label: string; description: string }[];
   stack: string[];
   url?: string;
   screenshots: Shot[];
@@ -18,7 +18,6 @@ type Project = {
 type Labels = {
   selected: string;
   impact: string;
-  contribution: string;
   technologies: string;
   site: string;
   openStart: string;
@@ -46,13 +45,15 @@ const displayShots = project.screenshots.map((shot) => ({
     </div>
     <h4>{project.title}</h4>
     <p class="project-summary">{project.summary}</p>
+    {project.workstreams.map(({ label, description }) => (
+      <div class="project-detail">
+        <span class="detail-label">{label}</span>
+        <p>{description}</p>
+      </div>
+    ))}
     <div class="project-detail">
       <span class="detail-label">{labels.impact}</span>
       <p>{project.impact}</p>
-    </div>
-    <div class="project-detail">
-      <span class="detail-label">{labels.contribution}</span>
-      <p>{project.contribution}</p>
     </div>
     <ul class="tags" aria-label={labels.technologies}>
       {project.stack.map((tag) => <li>{tag}</li>)}
