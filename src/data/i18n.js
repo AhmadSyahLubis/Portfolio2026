@@ -277,11 +277,6 @@ export const copy = {
       email: 'Kirim email',
       connected: 'TERHUBUNG',
     },
-    footer: {
-      navTitle: 'Navigasi',
-      connectTitle: 'Tautan',
-      backToTop: 'Kembali ke atas',
-    },
     notFound: {
       eyebrow: '404 / HALAMAN TIDAK DITEMUKAN',
       title: 'Halaman yang Anda cari tidak tersedia.',
@@ -567,11 +562,6 @@ export const copy = {
       intro: 'Open to collaborating on web applications, APIs, mobile products, and digital services.',
       email: 'Send an email',
       connected: 'CONNECT',
-    },
-    footer: {
-      navTitle: 'Navigation',
-      connectTitle: 'Connect',
-      backToTop: 'Back to top',
     },
     notFound: {
       eyebrow: '404 / PAGE NOT FOUND',

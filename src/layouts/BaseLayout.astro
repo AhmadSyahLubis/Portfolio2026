@@ -135,46 +135,6 @@ const structuredData = {
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <a class="brand brand--footer" href={isHome ? '#top' : homeHref} aria-label={t.brandAria}>
-            <span class="brand-mark">AS<span>.</span></span>
-            <span class="brand-name">Ahmad Syah<br />Lubis</span>
-          </a>
-        </div>
-
-        <div class="footer-col">
-          <span class="footer-col-title">{t.footer.navTitle}</span>
-          <ul class="footer-list">
-            {navTargets.map((target, index) => (
-              <li><a href={isHome ? `#${target}` : `${homeHref}#${target}`}>{t.nav[index]}</a></li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <span class="footer-col-title">{t.footer.connectTitle}</span>
-          <ul class="footer-list">
-            <li><a href={`mailto:${profile.email}`}>Email</a></li>
-            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href={profile.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="container footer-bottom">
-        <span>&copy; {new Date().getFullYear()} Ahmad Syah Lubis</span>
-        <div class="footer-bottom-actions">
-          <a class="footer-lang-link" href={lang === 'id' ? alternateEnPath : alternateIdPath}>
-            {lang === 'id' ? 'English Version' : 'Versi Bahasa Indonesia'}
-          </a>
-          <a class="footer-top-link" href="#top">{t.footer.backToTop}</a>
-        </div>
-      </div>
-    </footer>
-
     <script>
       document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch="true"]').forEach((link) => {
         link.addEventListener('click', () => {
