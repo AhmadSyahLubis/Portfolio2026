@@ -20,7 +20,7 @@ import {
   displayLogo,
 } from '../data/portfolio.js';
 import { copy } from '../data/i18n.js';
-import { tembungSeasons } from '../data/tembung.js';
+import { tembungScreenshots } from '../data/tembung.js';
 import { tourismMobileScreenshots } from '../data/tourism-mobile.js';
 
 const { lang } = Astro.props as { lang: 'id' | 'en' };
@@ -47,6 +47,7 @@ const localizedTourismMobile = tourismMobileScreenshots.map((shot) => ({ ...shot
 const localizedTourismCMS = tourismCMSScreenshots.map((shot, idx) => ({ ...shot, caption: tourismContent.cmsCaptions[idx] }));
 
 const tembungContent = t.projects.tembung;
+const localizedTembungScreenshots = tembungScreenshots.map((shot) => ({ ...shot, caption: shot.caption[lang] }));
 
 const meetingContent = t.caseStudyContent['virtual-meeting'];
 const localizedZoomWebScreenshots = zoomWebScreenshots.map((shot, idx) => ({
@@ -384,23 +385,17 @@ const canonicalPath = lang === 'en' ? '/en/' : '/';
             <span>{tembungContent.mobile.label}</span>
             <p>{tembungContent.mobile.description}</p>
           </div>
-          <div class="dual-gallery-grid tembung-seasons">
-            {tembungSeasons.map((season) => {
-              const intro = tembungContent.seasons[season.id];
-              return (
-                <ProjectGallery
-                  label={intro.label}
-                  title={intro.title}
-                  hint={intro.description}
-                  shots={season.shots}
-                  ariaStart={t.projects.galleryOpenStart}
-                  ariaEnd={t.projects.galleryOpenEnd}
-                  controls={t.projectCard}
-                  variant="frameless"
-                />
-              );
-            })}
-          </div>
+          <ProjectGallery
+            label={tembungContent.gallery.label}
+            title={tembungContent.gallery.title}
+            hint={tembungContent.gallery.hint}
+            shots={localizedTembungScreenshots}
+            ariaStart={t.projects.galleryOpenStart}
+            ariaEnd={t.projects.galleryOpenEnd}
+            controls={t.projectCard}
+            className="tembung-gallery"
+            variant="frameless"
+          />
           <TembungDetails lang={lang} repository={tembungAdventure.repository} />
         </article>
       </section>

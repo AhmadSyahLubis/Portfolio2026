@@ -54,9 +54,10 @@ export const copy = {
         },
         play: 'Main di browser',
         repository: 'Lihat kode di GitHub',
-        seasons: {
-          one: { label: 'MUSIM 1', title: 'Dari Simpang Beo ke Kualanamu', description: 'Ikuti petunjuk hingga bertemu Arga Gema di jalur menuju Kualanamu.' },
-          two: { label: 'MUSIM 2', title: 'Dari Kopdes ke Gudang Rantai', description: 'Lacak kiriman beras Kopdes Merah Putih lewat sawah, bengkel, dan dermaga.' },
+        gallery: {
+          label: 'TAMPILAN WEB',
+          title: 'Dari lobi ke arena',
+          hint: 'Lihat pemilihan jagoan, peta dua musim, dan duel di Tembung.',
         },
       },
       tourismLabel: 'BACKEND DEVELOPER / LAYANAN PUBLIK',
@@ -345,9 +346,10 @@ export const copy = {
         },
         play: 'Play in your browser',
         repository: 'View code on GitHub',
-        seasons: {
-          one: { label: 'SEASON 1', title: 'From Simpang Beo to Kualanamu', description: 'Follow the clues to Arga Gema on the road to Kualanamu.' },
-          two: { label: 'SEASON 2', title: 'From Kopdes to Gudang Rantai', description: 'Trace the cooperative’s rice shipment through fields, a workshop, and the docks.' },
+        gallery: {
+          label: 'WEB INTERFACE',
+          title: 'From the lobby to the arena',
+          hint: 'See fighter selection, the map for both seasons, and duels in Tembung.',
         },
       },
       tourismLabel: 'BACKEND DEVELOPER / PUBLIC SERVICES',
